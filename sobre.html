@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sobre o baterponto: o que é e quem faz</title>
+<meta name="description" content="O baterponto é um app de ponto eletrônico que roda no celular do funcionário, com selfie, prova de vida e NSR. Um produto corpfy. Não confunda com outros apps." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://www.baterponto.app/sobre" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="baterponto" />
+<meta property="og:title" content="Sobre o baterponto: o que é e quem faz" />
+<meta property="og:description" content="O baterponto é um app de ponto eletrônico que roda no celular do funcionário, com selfie, prova de vida e NSR. Um produto corpfy. Não confunda com outros apps." />
+<meta property="og:url" content="https://www.baterponto.app/sobre" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sobre o baterponto: o que é e quem faz" />
+<meta name="twitter:description" content="O baterponto é um app de ponto eletrônico que roda no celular do funcionário, com selfie, prova de vida e NSR. Um produto corpfy. Não confunda com outros apps." />
+<meta name="twitter:image" content="https://www.baterponto.app/assets/og.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  /* mesmo sistema visual do index: superfícies apple, SF Pro/Inter, pill, 44px de nav */
+  :root{
+    --branco:#fff; --nevoa:#f5f5f7;
+    --tinta:#1d1d1f; --tinta-2:#6e6e73;
+    --roxo:#7C3AED; --roxo-esc:#6D28D9;
+    --linha:rgba(0,0,0,.12); --max:760px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--branco);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;
+    font-size:17px;line-height:1.4705882353;letter-spacing:-.022em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  a{color:var(--roxo-esc);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:2px}
+  :focus-visible{outline:3px solid var(--roxo);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  header.nav{
+    position:sticky;top:0;z-index:50;height:52px;
+    border-bottom:1px solid rgba(0,0,0,.08);
+    background:rgba(255,255,255,.72);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em;color:var(--tinta)}
+  .brand:hover{text-decoration:none}
+  .brand img{width:24px;height:24px;border-radius:6px;display:block}
+  .brand .tld{color:var(--roxo)}
+
+  main{padding:72px 0 96px}
+  /* eyebrow grande e semibold, como nas feature pages */
+  .eyebrow{display:block;font-size:21px;font-weight:600;letter-spacing:.011em;line-height:1.19;color:var(--roxo)}
+  h1{font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.005em;line-height:1.0714;margin-top:8px}
+  .atualizado{margin-top:16px;font-size:14px;color:var(--tinta-2);letter-spacing:-.016em}
+  .intro{margin-top:28px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--tinta-2)}
+  h2{font-size:28px;font-weight:600;letter-spacing:.007em;line-height:1.1428;
+     margin:52px 0 0;padding-top:32px;border-top:1px solid var(--linha)}
+  h3{font-size:19px;font-weight:600;letter-spacing:.012em;margin-top:26px}
+  p{margin-top:14px;color:var(--tinta)}
+  p.sub{color:var(--tinta-2);font-size:15px}
+  ul{margin:16px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+  li{padding-left:22px;position:relative;color:var(--tinta)}
+  li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--roxo)}
+  li b{font-weight:600}
+  /* card sem sombra: separa por contraste, como na apple */
+  .card{background:var(--nevoa);border-radius:18px;padding:26px 28px;margin-top:18px}
+  .mono{font-family:'Azeret Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+  footer{border-top:1px solid var(--linha);background:var(--nevoa);padding:40px 0;margin-top:80px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--tinta-2);font-size:13px}
+  @media(max-width:600px){ .wrap,.nav-in{padding:0 20px} main{padding:52px 0 72px} }
+  .btn-optout{font:inherit;font-size:15px;font-weight:600;color:var(--branco);background:var(--roxo-esc);
+    border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+  .btn-optout:hover{background:var(--roxo)}
+  .btn-optout[disabled]{background:var(--tinta-2);cursor:default}
+  .q{border-top:1px solid var(--linha);padding:28px 0}
+  .q h2{font-size:21px;line-height:1.19;letter-spacing:.011em;margin:0 0 10px}
+  .q p{color:var(--tinta-2)}
+  .fecho{margin-top:40px;padding:24px;background:var(--nevoa);border-radius:18px}
+</style>
+
+<!-- Medição — mesma tag da home. Aqui ela também precisa existir para o botão de
+     opt-out (seção "Visitantes deste site") poder desligá-la nesta mesma página. -->
+<script>
+  try { if (localStorage.getItem('sem-analytics') === '1') window['ga-disable-G-11WX5VGRP7'] = true; } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-11WX5VGRP7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-11WX5VGRP7', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  document.addEventListener('click', function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest) return;
+    var a = alvo.closest('a[href*="wa.me"]');
+    if (!a) return;
+    gtag('event', 'contato_whatsapp', { pagina: location.pathname, cta: a.className || 'sem-classe' });
+  });
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/"><img src="/assets/brand-mark.png" width="28" height="28" alt="" /><span>baterponto<span class="tld">.app</span></span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">Sobre</span>
+    <h1>Sobre o baterponto</h1>
+    <p class="atualizado">Atualizado em 10 de dezembro de 2026</p>
+
+    <p class="intro">
+      O baterponto é um aplicativo de ponto eletrônico que roda no celular que o funcionário já tem. O registro sai com NSR na tela dele, no mesmo segundo, e ninguém apaga depois.
+    </p>
+
+      <div class="q">
+        <h2>O que é o baterponto?</h2>
+        <p>É um app de ponto para empresas, para Android e iPhone. O funcionário abre o app no próprio celular e bate o ponto. A empresa acompanha as marcações e o espelho do mês, sem relógio de ponto para comprar.</p>
+      </div>
+      <div class="q">
+        <h2>Como o registro funciona?</h2>
+        <p>Cada batida recebe um NSR, o Número Sequencial de Registro, mostrado na tela do funcionário na hora. A marcação não pode ser apagada. Correção existe como pedido do funcionário, aprovado pelo gestor, com o histórico do antes e do depois. Quando a empresa liga a exigência, o app pede selfie com prova de vida de dois passos. A imagem da selfie é tratada como descrito na <a href="/privacidade">política de privacidade</a>.</p>
+      </div>
+      <div class="q">
+        <h2>Quanto custa?</h2>
+        <p>É grátis até 2 pessoas que batem ponto, com todos os recursos e sem prazo de teste. Acima disso, R$ 4,90 por pessoa por mês, sem faixa de preço, implantação ou fidelidade.</p>
+      </div>
+      <div class="q">
+        <h2>Quem faz o baterponto?</h2>
+        <p>O baterponto é um produto <a href="https://corpfy.com" rel="noopener">corpfy</a>. A corpfy mantém o aplicativo e este site, e é quem responde pelo produto. Nos dados dos funcionários, a empresa que usa o app é a controladora e o baterponto atua como operador, como explica a <a href="/privacidade">política de privacidade</a>.</p>
+      </div>
+      <div class="q">
+        <h2>Onde baixar o app?</h2>
+        <p>O app aparece como baterponto na <a href="https://play.google.com/store/apps/details?id=br.com.corpflix.ponto" target="_blank" rel="noopener">Google Play</a> e na <a href="https://apps.apple.com/br/app/baterponto/id6795568588" target="_blank" rel="noopener">App Store</a>.</p>
+      </div>
+      <div class="q">
+        <h2>Não confunda: baterponto e BatePonto</h2>
+        <p>Este site, baterponto.app, é do aplicativo baterponto, da corpfy. Existe outro produto de nome parecido, o BatePonto da Pontotel. São empresas e produtos diferentes, e o baterponto não tem relação com ele. Se você procura um deles, confira o endereço do site e o nome do app na loja antes de instalar.</p>
+      </div>
+      <div class="q">
+        <h2>O que o baterponto ainda não faz?</h2>
+        <p>Não existe integração pronta com folha de pagamento, não existe envio de eSocial e o app não manda notificação push. Também não divulgamos número de clientes nem certificação, porque o produto é novo e não temos nenhuma para afirmar.</p>
+      </div>
+
+    <div class="fecho">
+      <p>
+        Quer ver na prática? <a href="/#app">Veja o app funcionando</a> ou <a href="https://wa.me/556293043053?text=Quero%20conhecer%20o%20baterponto." target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.
+      </p>
+      <p class="sub">Veja também: <a href="/app-de-ponto-gratis">App de ponto grátis</a> · <a href="/bater-ponto-pelo-celular">Bater ponto pelo celular</a> · <a href="/perguntas-antes-de-escolher">Perguntas antes de escolher</a> · <a href="/privacidade">Privacidade</a>.</p>
+    </div>
+  </div>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 baterponto · ponto eletrônico para empresas</span>
+    <a href="/">← Voltar ao site</a>
+  </div>
+</footer>
+
+<!-- Opt-out. `ga-disable-<ID>` é a chave que o próprio gtag.js consulta; gravar
+     em localStorage faz o desligamento sobreviver ao fechamento do navegador,
+     porque o bloco no <head> relê essa chave antes de carregar a tag. -->
+<script>
+(function () {
+  var bt = document.getElementById('btOptOut');
+  var status = document.getElementById('optOutStatus');
+  if (!bt) return;
+
+  function desligado() {
+    try { return localStorage.getItem('sem-analytics') === '1'; } catch (e) { return false; }
+  }
+  function pinta() {
+    if (!desligado()) return;
+    bt.disabled = true;
+    bt.textContent = 'Medição desligada neste navegador';
+    status.textContent = '✓';
+  }
+  bt.addEventListener('click', function () {
+    try { localStorage.setItem('sem-analytics', '1'); } catch (e) {}
+    window['ga-disable-G-11WX5VGRP7'] = true;
+    pinta();
+  });
+  pinta();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.baterponto.app/sobre#pagina",
+      "url": "https://www.baterponto.app/sobre",
+      "name": "Sobre o baterponto: o que é e quem faz",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "isPartOf": { "@id": "https://www.baterponto.app/#site" },
+      "publisher": { "@id": "https://www.baterponto.app/#organizacao" },
+      "about": { "@id": "https://www.baterponto.app/#aplicativo" },
+      "mainEntity": { "@id": "https://www.baterponto.app/#organizacao" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.baterponto.app/#organizacao",
+      "name": "baterponto",
+      "url": "https://www.baterponto.app/",
+      "logo": "https://www.baterponto.app/assets/brand-mark.png",
+      "description": "Ponto eletrônico que roda no celular que o funcionário já tem. O registro sai com NSR na tela dele, no mesmo segundo, e é imutável.",
+      "areaServed": "BR",
+      "parentOrganization": { "@type": "Organization", "name": "corpfy", "url": "https://corpfy.com" },
+      "sameAs": [
+        "https://blog.baterponto.app/",
+        "https://play.google.com/store/apps/details?id=br.com.corpflix.ponto",
+        "https://apps.apple.com/br/app/baterponto/id6795568588"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.baterponto.app/#aplicativo",
+      "name": "baterponto",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS",
+      "inLanguage": "pt-BR",
+      "url": "https://www.baterponto.app/",
+      "publisher": { "@id": "https://www.baterponto.app/#organizacao" }
+    }
+  ]
+}
+</script>
+</body>
+</html>

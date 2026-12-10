@@ -43,6 +43,7 @@ limite da planilha, segunda unidade, exigência do contador.
 - Ponto manual ou digital: https://www.baterponto.app/ponto-manual-ou-digital
 - App de ponto grátis: https://www.baterponto.app/app-de-ponto-gratis
 - Registro de ponto por exceção: https://www.baterponto.app/registro-de-ponto-por-excecao
+- Sobre o baterponto (o que é, quem faz, não confunda com o BatePonto da Pontotel): https://www.baterponto.app/sobre
 
 ---
 Gerado de `app/services/auto/marcas/baterponto.rb` no repositório do ERP
