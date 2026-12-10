@@ -37,6 +37,12 @@ limite da planilha, segunda unidade, exigência do contador.
 - Site: https://www.baterponto.app/
 - Blog: https://blog.baterponto.app/
 - Perguntas antes de escolher: https://www.baterponto.app/perguntas-antes-de-escolher
+- Bater ponto pelo celular: https://www.baterponto.app/bater-ponto-pelo-celular
+- Bater ponto online (passo a passo): https://www.baterponto.app/bater-ponto-online
+- Controle de ponto online: https://www.baterponto.app/controle-de-ponto-online
+- Ponto manual ou digital: https://www.baterponto.app/ponto-manual-ou-digital
+- App de ponto grátis: https://www.baterponto.app/app-de-ponto-gratis
+- Registro de ponto por exceção: https://www.baterponto.app/registro-de-ponto-por-excecao
 
 ---
 Gerado de `app/services/auto/marcas/baterponto.rb` no repositório do ERP

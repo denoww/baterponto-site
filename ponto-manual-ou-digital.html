@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ponto manual ou digital: qual escolher para a empresa</title>
+<meta name="description" content="Ponto manual ou digital: o que a CLT permite, o risco do cartão com horário uniforme e quando vale migrar para o ponto eletrônico pelo celular. Guia objetivo." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://www.baterponto.app/ponto-manual-ou-digital" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="baterponto" />
+<meta property="og:title" content="Ponto manual ou digital: qual escolher para a empresa" />
+<meta property="og:description" content="Ponto manual ou digital: o que a CLT permite, o risco do cartão com horário uniforme e quando vale migrar para o ponto eletrônico pelo celular. Guia objetivo." />
+<meta property="og:url" content="https://www.baterponto.app/ponto-manual-ou-digital" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ponto manual ou digital: qual escolher para a empresa" />
+<meta name="twitter:description" content="Ponto manual ou digital: o que a CLT permite, o risco do cartão com horário uniforme e quando vale migrar para o ponto eletrônico pelo celular. Guia objetivo." />
+<meta name="twitter:image" content="https://www.baterponto.app/assets/og.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  /* mesmo sistema visual do index: superfícies apple, SF Pro/Inter, pill, 44px de nav */
+  :root{
+    --branco:#fff; --nevoa:#f5f5f7;
+    --tinta:#1d1d1f; --tinta-2:#6e6e73;
+    --roxo:#7C3AED; --roxo-esc:#6D28D9;
+    --linha:rgba(0,0,0,.12); --max:760px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--branco);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;
+    font-size:17px;line-height:1.4705882353;letter-spacing:-.022em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  a{color:var(--roxo-esc);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:2px}
+  :focus-visible{outline:3px solid var(--roxo);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  header.nav{
+    position:sticky;top:0;z-index:50;height:52px;
+    border-bottom:1px solid rgba(0,0,0,.08);
+    background:rgba(255,255,255,.72);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em;color:var(--tinta)}
+  .brand:hover{text-decoration:none}
+  .brand img{width:24px;height:24px;border-radius:6px;display:block}
+  .brand .tld{color:var(--roxo)}
+
+  main{padding:72px 0 96px}
+  /* eyebrow grande e semibold, como nas feature pages */
+  .eyebrow{display:block;font-size:21px;font-weight:600;letter-spacing:.011em;line-height:1.19;color:var(--roxo)}
+  h1{font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.005em;line-height:1.0714;margin-top:8px}
+  .atualizado{margin-top:16px;font-size:14px;color:var(--tinta-2);letter-spacing:-.016em}
+  .intro{margin-top:28px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--tinta-2)}
+  h2{font-size:28px;font-weight:600;letter-spacing:.007em;line-height:1.1428;
+     margin:52px 0 0;padding-top:32px;border-top:1px solid var(--linha)}
+  h3{font-size:19px;font-weight:600;letter-spacing:.012em;margin-top:26px}
+  p{margin-top:14px;color:var(--tinta)}
+  p.sub{color:var(--tinta-2);font-size:15px}
+  ul{margin:16px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+  li{padding-left:22px;position:relative;color:var(--tinta)}
+  li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--roxo)}
+  li b{font-weight:600}
+  /* card sem sombra: separa por contraste, como na apple */
+  .card{background:var(--nevoa);border-radius:18px;padding:26px 28px;margin-top:18px}
+  .mono{font-family:'Azeret Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+  footer{border-top:1px solid var(--linha);background:var(--nevoa);padding:40px 0;margin-top:80px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--tinta-2);font-size:13px}
+  @media(max-width:600px){ .wrap,.nav-in{padding:0 20px} main{padding:52px 0 72px} }
+  .btn-optout{font:inherit;font-size:15px;font-weight:600;color:var(--branco);background:var(--roxo-esc);
+    border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+  .btn-optout:hover{background:var(--roxo)}
+  .btn-optout[disabled]{background:var(--tinta-2);cursor:default}
+  .q{border-top:1px solid var(--linha);padding:28px 0}
+  .q h2{font-size:21px;line-height:1.19;letter-spacing:.011em;margin:0 0 10px}
+  .q p{color:var(--tinta-2)}
+  .fecho{margin-top:40px;padding:24px;background:var(--nevoa);border-radius:18px}
+</style>
+
+<!-- Medição — mesma tag da home. Aqui ela também precisa existir para o botão de
+     opt-out (seção "Visitantes deste site") poder desligá-la nesta mesma página. -->
+<script>
+  try { if (localStorage.getItem('sem-analytics') === '1') window['ga-disable-G-11WX5VGRP7'] = true; } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-11WX5VGRP7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-11WX5VGRP7', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  document.addEventListener('click', function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest) return;
+    var a = alvo.closest('a[href*="wa.me"]');
+    if (!a) return;
+    gtag('event', 'contato_whatsapp', { pagina: location.pathname, cta: a.className || 'sem-classe' });
+  });
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/"><img src="/assets/brand-mark.png" width="28" height="28" alt="" /><span>baterponto<span class="tld">.app</span></span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">Guia para quem está decidindo</span>
+    <h1>Ponto manual ou digital</h1>
+    <p class="atualizado">Atualizado em 10 de dezembro de 2026</p>
+
+    <p class="intro">
+      Ponto manual é o livro, a ficha ou a folha preenchida à mão. Ponto digital é o registro por sistema, com comprovante e sem edição depois. Os dois podem ser aceitos pela lei, mas só um deles produz prova quando o funcionário e a empresa discordam.
+    </p>
+
+      <div class="q">
+        <h2>O que é ponto manual?</h2>
+        <p>É o registro da jornada anotado à mão pelo próprio funcionário ou por alguém da empresa: livro de ponto, ficha ou folha de papel. A anotação depende de quem escreve, e a hora escrita não tem comprovante independente.</p>
+      </div>
+      <div class="q">
+        <h2>O ponto manual ainda é permitido?</h2>
+        <p>A CLT, no art. 74, trata do registro de entrada e saída e prevê que ele pode ser manual, mecânico ou eletrônico nos estabelecimentos com mais de 20 trabalhadores. A regra tem desdobramentos por porte e por convenção coletiva, então confirme o que vale para a sua empresa com o contador. Que o manual seja permitido não quer dizer que ele proteja a empresa.</p>
+      </div>
+      <div class="q">
+        <h2>Qual o risco do ponto manual?</h2>
+        <p>O mais comum é o cartão com horários uniformes, sempre 08:00 e 17:00. A Súmula 338 do TST trata esse padrão como prova inválida e inverte o ônus da prova das horas extras para o empregador. Há ainda a folha esquecida, a assinatura feita no fim do mês e o registro rasurado, que ninguém consegue reconstituir depois.</p>
+      </div>
+      <div class="q">
+        <h2>Qual a diferença na prática entre ponto manual e digital?</h2>
+        <p>No manual, a pessoa escreve a hora, o gestor confere no fechamento e a correção sobrescreve o que estava lá. No digital, a batida gera comprovante com NSR na tela do funcionário no mesmo segundo, o registro não pode ser apagado e a correção é um pedido, aprovado pelo gestor, com o antes e o depois guardados. O fechamento do mês deixa de ser reconstrução de memória.</p>
+      </div>
+      <div class="q">
+        <h2>E se o funcionário trabalha em lugar sem sinal?</h2>
+        <p>No baterponto a batida entra numa fila no aparelho com a hora real preservada e sincroniza quando a conexão volta. É um dos motivos pelos quais o ponto digital funciona em obra, subsolo e galpão.</p>
+      </div>
+      <div class="q">
+        <h2>Quando vale migrar do ponto manual para o digital?</h2>
+        <p>Quando aparece um destes gatilhos: uma reclamatória por hora extra, a planilha que já não comporta o tamanho da equipe, a abertura de uma segunda unidade ou a exigência do contador. Quem espera o gatilho costuma descobrir que a prova que faltava só poderia ter sido criada antes.</p>
+      </div>
+      <div class="q">
+        <h2>Como fica o funcionário que não tem celular?</h2>
+        <p>O modo kiosk resolve: um tablet na entrada reconhece o rosto e registra a batida, sem app e sem login. Quem não quiser usar o rosto digita um PIN. A tela do kiosk não mostra nome, foto nem saldo de ninguém.</p>
+      </div>
+      <div class="q">
+        <h2>Quanto custa trocar o ponto manual pelo digital?</h2>
+        <p>R$ 4,90 por pessoa que bate ponto, por mês, e grátis até 2 pessoas, com todos os recursos. Sem faixa de preço, sem implantação e sem fidelidade.</p>
+      </div>
+      <div class="q">
+        <h2>O que o baterponto não faz?</h2>
+        <p>Não existe integração pronta com folha de pagamento, não existe envio de eSocial e o app não manda notificação push. Também não divulgamos número de clientes nem certificação, porque o produto é novo e não temos nenhuma para afirmar.</p>
+      </div>
+      <div class="q">
+        <h2>Este texto é orientação jurídica?</h2>
+        <p>Não. É um texto informativo, atualizado em 10 de dezembro de 2026, e a lei muda. A decisão deve passar por quem responde juridicamente pela empresa, como o contador ou um advogado trabalhista.</p>
+      </div>
+
+    <div class="fecho">
+      <p>
+        Quer ver na prática? <a href="/#app">Veja o app funcionando</a> ou <a href="https://wa.me/5562985673142?text=Quero%20sair%20do%20ponto%20manual%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">mande sua dúvida no WhatsApp</a>.
+      </p>
+      <p class="sub">Veja também: <a href="/bater-ponto-pelo-celular">Bater ponto pelo celular</a> · <a href="/bater-ponto-online">Bater ponto online</a> · <a href="/controle-de-ponto-online">Controle de ponto online</a> · <a href="/app-de-ponto-gratis">App de ponto grátis</a> · <a href="/registro-de-ponto-por-excecao">Registro de ponto por exceção</a> · <a href="/perguntas-antes-de-escolher">Perguntas antes de escolher</a> · <a href="/calculadora-hora-extra">Calculadora de hora extra</a>.</p>
+    </div>
+  </div>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 baterponto · ponto eletrônico para empresas</span>
+    <a href="/">← Voltar ao site</a>
+  </div>
+</footer>
+
+<!-- Opt-out. `ga-disable-<ID>` é a chave que o próprio gtag.js consulta; gravar
+     em localStorage faz o desligamento sobreviver ao fechamento do navegador,
+     porque o bloco no <head> relê essa chave antes de carregar a tag. -->
+<script>
+(function () {
+  var bt = document.getElementById('btOptOut');
+  var status = document.getElementById('optOutStatus');
+  if (!bt) return;
+
+  function desligado() {
+    try { return localStorage.getItem('sem-analytics') === '1'; } catch (e) { return false; }
+  }
+  function pinta() {
+    if (!desligado()) return;
+    bt.disabled = true;
+    bt.textContent = 'Medição desligada neste navegador';
+    status.textContent = '✓';
+  }
+  bt.addEventListener('click', function () {
+    try { localStorage.setItem('sem-analytics', '1'); } catch (e) {}
+    window['ga-disable-G-11WX5VGRP7'] = true;
+    pinta();
+  });
+  pinta();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.baterponto.app/ponto-manual-ou-digital#pagina",
+      "url": "https://www.baterponto.app/ponto-manual-ou-digital",
+      "name": "Ponto manual ou digital: qual escolher para a empresa",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.baterponto.app/#site"
+      },
+      "publisher": {
+        "@id": "https://www.baterponto.app/#organizacao"
+      },
+      "about": {
+        "@id": "https://www.baterponto.app/#aplicativo"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.baterponto.app/ponto-manual-ou-digital#faq",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://www.baterponto.app/ponto-manual-ou-digital#pagina"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é ponto manual?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É o registro da jornada anotado à mão pelo próprio funcionário ou por alguém da empresa: livro de ponto, ficha ou folha de papel. A anotação depende de quem escreve, e a hora escrita não tem comprovante independente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O ponto manual ainda é permitido?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A CLT, no art. 74, trata do registro de entrada e saída e prevê que ele pode ser manual, mecânico ou eletrônico nos estabelecimentos com mais de 20 trabalhadores. A regra tem desdobramentos por porte e por convenção coletiva, então confirme o que vale para a sua empresa com o contador. Que o manual seja permitido não quer dizer que ele proteja a empresa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual o risco do ponto manual?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O mais comum é o cartão com horários uniformes, sempre 08:00 e 17:00. A Súmula 338 do TST trata esse padrão como prova inválida e inverte o ônus da prova das horas extras para o empregador. Há ainda a folha esquecida, a assinatura feita no fim do mês e o registro rasurado, que ninguém consegue reconstituir depois."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença na prática entre ponto manual e digital?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No manual, a pessoa escreve a hora, o gestor confere no fechamento e a correção sobrescreve o que estava lá. No digital, a batida gera comprovante com NSR na tela do funcionário no mesmo segundo, o registro não pode ser apagado e a correção é um pedido, aprovado pelo gestor, com o antes e o depois guardados. O fechamento do mês deixa de ser reconstrução de memória."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E se o funcionário trabalha em lugar sem sinal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No baterponto a batida entra numa fila no aparelho com a hora real preservada e sincroniza quando a conexão volta. É um dos motivos pelos quais o ponto digital funciona em obra, subsolo e galpão."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quando vale migrar do ponto manual para o digital?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quando aparece um destes gatilhos: uma reclamatória por hora extra, a planilha que já não comporta o tamanho da equipe, a abertura de uma segunda unidade ou a exigência do contador. Quem espera o gatilho costuma descobrir que a prova que faltava só poderia ter sido criada antes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como fica o funcionário que não tem celular?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O modo kiosk resolve: um tablet na entrada reconhece o rosto e registra a batida, sem app e sem login. Quem não quiser usar o rosto digita um PIN. A tela do kiosk não mostra nome, foto nem saldo de ninguém."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto custa trocar o ponto manual pelo digital?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "R$ 4,90 por pessoa que bate ponto, por mês, e grátis até 2 pessoas, com todos os recursos. Sem faixa de preço, sem implantação e sem fidelidade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que o baterponto não faz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não existe integração pronta com folha de pagamento, não existe envio de eSocial e o app não manda notificação push. Também não divulgamos número de clientes nem certificação, porque o produto é novo e não temos nenhuma para afirmar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Este texto é orientação jurídica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. É um texto informativo, atualizado em 10 de dezembro de 2026, e a lei muda. A decisão deve passar por quem responde juridicamente pela empresa, como o contador ou um advogado trabalhista."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
