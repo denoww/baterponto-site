@@ -180,6 +180,7 @@ img{display:block;max-width:100%}
 .cta{text-align:center;padding:clamp(88px,11vw,140px) 24px;background:
   radial-gradient(1100px 560px at 50% 0%,rgba(124,58,237,.5),transparent 65%),#0b0a0e;color:var(--claro)}
 .cta h2{font-size:clamp(30px,3vw+12px,52px);color:#fff;max-width:18ch;margin:0 auto}
+.cta .contato-print{display:none}
 .cta p{margin:20px auto 0;max-width:52ch;font-size:19px;line-height:1.5;color:var(--claro-2)}
 .dl{text-align:center;padding:clamp(64px,8vw,96px) 24px;background:var(--nevoa)}
 .dl h2{font-size:30px}
@@ -220,6 +221,12 @@ img{display:block;max-width:100%}
   /* 3. só nas unidades atômicas — NUNCA por capítulo (gera página quase vazia) */
   .fc,.bp,.plano,.nao,.tile,.setor,.board,.check li{break-inside:avoid}
   .nav,.dl,.btns{display:none!important}
+  /* o botão do WhatsApp some no papel: sem esta linha o PDF sai sem contato nenhum */
+  .cta .contato-print{display:block!important;color:#fff;font-weight:600}
+  .cta{break-inside:avoid;padding:56px 24px}
+  /* foto inteira não cabia no que sobra da página 1 e pulava pra 2, deixando a capa vazia */
+  .hero-stage{margin-top:28px}
+  .hero-stage img{aspect-ratio:auto;height:95mm}
   .cap{padding:28px 0}
   .hero{padding-top:36px}
   .credo{padding:44px 24px}
@@ -359,6 +366,7 @@ img{display:block;max-width:100%}
   <h2 class="rev">Seu time bate o ponto amanhã de manhã.</h2>
   <p class="rev">Grátis até 2 pessoas. R$ 4,90 por pessoa depois disso. Conte como é a operação da sua empresa e a gente mostra o app rodando.</p>
   <div class="btns rev"><a class="btn btn-branco" href="https://wa.me/556293043053?text=Ol%C3%A1%21%20Vi%20o%20livreto%20do%20baterponto%20e%20quero%20conhecer."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg> Falar no WhatsApp</a></div>
+  <p class="contato-print"><a href="https://wa.me/556293043053?text=Ol%C3%A1%21%20Vi%20o%20livreto%20do%20baterponto%20e%20quero%20conhecer.">WhatsApp (62) 9304-3053</a> · <a href="https://www.baterponto.app">www.baterponto.app</a></p>
 </section>
 <section class="dl">
   <h2>Leve o livreto com você.</h2>
@@ -366,7 +374,7 @@ img{display:block;max-width:100%}
   <div class="btns"><a class="btn" href="/livreto.pdf" download="livreto-baterponto.pdf">
     Baixar o livreto (PDF)</a></div>
 </section>
-<footer class="foot"><div class="foot-in"><span>baterponto · ponto eletrônico para empresas · <a href="https://www.baterponto.app/privacidade">Privacidade</a></span><span>Livreto v06/12/2026 · 8210147</span></div></footer>
+<footer class="foot"><div class="foot-in"><span>baterponto · ponto eletrônico para empresas · <a href="https://www.baterponto.app/privacidade">Privacidade</a></span><span>Livreto v12/12/2026 · 13dae5e</span></div></footer>
 <script>
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){
