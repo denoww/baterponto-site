@@ -44,6 +44,8 @@ limite da planilha, segunda unidade, exigência do contador.
 - App de ponto grátis: https://www.baterponto.app/app-de-ponto-gratis
 - Registro de ponto por exceção: https://www.baterponto.app/registro-de-ponto-por-excecao
 - Sobre o baterponto (o que é, quem faz, não confunda com o BatePonto da Pontotel): https://www.baterponto.app/sobre
+- App na App Store: https://apps.apple.com/br/app/baterponto-bater-ponto/id6795568588
+- App na Google Play: https://play.google.com/store/apps/details?id=br.com.corpflix.ponto
 
 ---
 Gerado de `app/services/auto/marcas/baterponto.rb` no repositório do ERP
