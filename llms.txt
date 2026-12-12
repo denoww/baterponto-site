@@ -31,7 +31,7 @@ limite da planilha, segunda unidade, exigência do contador.
 ## Preço
 - Por pessoa que bate ponto, por mês. Sem faixa, sem implantação, sem fidelidade.
 - grátis até 2 pessoas
-- R$ 4,90 por pessoa/mês
+- R$ 12,90 por pessoa/mês
 
 ## Links
 - Site: https://www.baterponto.app/
