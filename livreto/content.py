@@ -169,17 +169,17 @@ COMPLIANCE = [
 PRECO = [
     ("Começar", "Grátis", "até 2 pessoas",
      "Para sempre — não é teste de 14 dias. Todos os recursos, sem cartão de crédito."),
-    ("Empresa", "R$ 4,90", "por pessoa/mês",
+    ("Empresa", "R$ 12,90", "por pessoa/mês",
      "Preço único, do terceiro funcionário ao centésimo. Você paga por quem bate ponto, "
      "não por uma faixa que sobra."),
     ("Escala", "100+", "sob proposta",
-     "Preço por volume abaixo de R$ 4,90, várias unidades e centros de custo."),
+     "Preço por volume abaixo de R$ 12,90, várias unidades e centros de custo."),
 ]
 
 NAOS = [
     ("Sem faixa",
      "No modelo por faixa, a décima primeira pessoa te joga no plano de 25 — e você paga por 14 "
-     "que não existem. Aqui, onze pessoas custam onze pessoas."),
+     "que não existem. Aqui, com onze pessoas você paga nove: as duas primeiras são grátis."),
     ("Sem implantação",
      "Não tem relógio pra comprar, obra pra fazer nem taxa de setup. O celular que o funcionário "
      "já tem no bolso é o ponto."),
@@ -221,5 +221,5 @@ TILES = [
 ]
 
 CTA = ("Seu time bate o ponto amanhã de manhã.",
-       "Grátis até 2 pessoas. R$ 4,90 por pessoa depois disso. Conte como é a operação da sua "
+       "Grátis até 2 pessoas. R$ 12,90 por pessoa depois disso. Conte como é a operação da sua "
        "empresa e a gente mostra o app rodando.")

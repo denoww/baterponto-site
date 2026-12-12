@@ -435,7 +435,7 @@ def build():
         f'<div class="v">{v}</div><div class="u">{u}</div><p>{d}</p></div>'
         for i, (n, v, u, d) in enumerate(C.PRECO))
     naos = "".join(f'<div class="nao"><h4>{t}</h4><p>{d}</p></div>' for t, d in C.NAOS)
-    cap_preco = chapter("preco", "Preço", "R$ 4,90 por pessoa. Só isso.",
+    cap_preco = chapter("preco", "Preço", "R$ 12,90 por pessoa. Só isso.",
         "Sem faixa que te empurra pro plano de cima. Sem taxa de implantação. Sem fidelidade.",
         f'<div class="planos rev">{planos}</div>',
         f'<div class="naos rev">{naos}</div>')
@@ -485,7 +485,7 @@ def build():
             f'<span>Livreto v{hoje} · {sha}</span></div></footer>')
 
     desc = ("Livreto do baterponto: ponto eletrônico no celular. NSR na hora, REP-P "
-            "(Portaria 671), selfie com prova de vida. R$ 4,90 por pessoa/mês, grátis até 2.")
+            "(Portaria 671), selfie com prova de vida. R$ 12,90 por pessoa/mês, grátis até 2.")
     url = f"{C.SITE}/livreto/"
     head = f'''<!doctype html>
 <html lang="pt-BR">
@@ -511,7 +511,7 @@ def build():
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication",
 "name":"baterponto","applicationCategory":"BusinessApplication","operatingSystem":"Android, iOS",
 "url":"{url}","inLanguage":"pt-BR","description":"{desc}",
-"offers":{{"@type":"Offer","price":"4.90","priceCurrency":"BRL"}},
+"offers":{{"@type":"Offer","price":"12.90","priceCurrency":"BRL"}},
 "featureList":["Batida pelo celular com NSR imutável (REP-P, Portaria 671/2021)",
 "Selfie com prova de vida de dois passos","Geofence na marcação",
 "Fila offline com hora real preservada","Espelho de ponto do funcionário",
