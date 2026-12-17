@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>baterponto — ponto eletrônico no celular</title>
+<meta name="description" content="Controle de ponto no celular do funcionário, sem relógio na parede." />
+<!-- Endereço curto do vídeo "tampa" (Instagram/TikTok): só leva para a página inicial com
+     a campanha na URL, para o GA4 saber qual vídeo trouxe a visita. Sem gtag aqui de
+     propósito: a 1ª medição tem que ser a da home, já com os utm_*.
+     `noindex` também a tira do sitemap (.github/scripts/seo.py). -->
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://www.baterponto.app/" />
+<meta property="og:title" content="baterponto — ponto eletrônico no celular" />
+<meta property="og:description" content="Controle de ponto no celular do funcionário, sem relógio na parede." />
+<meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
+<meta property="og:url" content="https://www.baterponto.app/tampa" />
+<!-- Reserva para quem está sem JavaScript; com JS o `replace` do rodapé sai antes e não
+     deixa esta página no histórico (o "voltar" não prende ninguém). -->
+<meta http-equiv="refresh" content="1;url=/?utm_source=video&amp;utm_medium=social&amp;utm_campaign=tampa" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<meta name="theme-color" content="#000000" />
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:#f5f5f7;color:#1d1d1f;padding:24px;box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+  a{display:inline-block;border-radius:980px;padding:12px 22px;font-size:17px;
+    text-decoration:none;background:#7C3AED;color:#fff}
+  a:focus-visible{outline:3px solid #7C3AED;outline-offset:3px}
+</style>
+</head>
+<body>
+  <main><h1 hidden>baterponto</h1>
+  <a id="ir" href="/?utm_source=video&amp;utm_medium=social&amp;utm_campaign=tampa">Conhecer o baterponto</a></main>
+<script>location.replace(document.getElementById('ir').href);</script>
+</body>
+</html>
