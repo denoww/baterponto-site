@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://www.baterponto.app/en/about" />
+<link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/sobre" />
+<link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/about" />
+<link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/sobre" />
+<link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/about" />
+<script src="/assets/idioma.js"></script>
+<title>About baterponto: what it is and who makes it</title>
+<meta name="description" content="baterponto is a time clock app that runs on your employees' phones, with selfie, liveness check and a numbered receipt for every punch. A corpfy product." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="baterponto" />
+<meta property="og:title" content="About baterponto: what it is and who makes it" />
+<meta property="og:description" content="baterponto is a time clock app that runs on your employees' phones, with selfie, liveness check and a numbered receipt for every punch. A corpfy product." />
+<meta property="og:url" content="https://www.baterponto.app/en/about" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About baterponto: what it is and who makes it" />
+<meta name="twitter:description" content="baterponto is a time clock app that runs on your employees' phones, with selfie, liveness check and a numbered receipt for every punch. A corpfy product." />
+<meta name="twitter:image" content="https://www.baterponto.app/assets/og.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  /* mesmo sistema visual do index: superfícies apple, SF Pro/Inter, pill, 44px de nav */
+  :root{
+    --branco:#fff; --nevoa:#f5f5f7;
+    --tinta:#1d1d1f; --tinta-2:#6e6e73;
+    --roxo:#7C3AED; --roxo-esc:#6D28D9;
+    --linha:rgba(0,0,0,.12); --max:760px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--branco);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;
+    font-size:17px;line-height:1.4705882353;letter-spacing:-.022em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  a{color:var(--roxo-esc);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:2px}
+  :focus-visible{outline:3px solid var(--roxo);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  header.nav{
+    position:sticky;top:0;z-index:50;height:52px;
+    border-bottom:1px solid rgba(0,0,0,.08);
+    background:rgba(255,255,255,.72);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em;color:var(--tinta)}
+  .brand:hover{text-decoration:none}
+  .brand img{width:24px;height:24px;border-radius:6px;display:block}
+  .brand .tld{color:var(--roxo)}
+
+  main{padding:72px 0 96px}
+  /* eyebrow grande e semibold, como nas feature pages */
+  .eyebrow{display:block;font-size:21px;font-weight:600;letter-spacing:.011em;line-height:1.19;color:var(--roxo)}
+  h1{font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.005em;line-height:1.0714;margin-top:8px}
+  .atualizado{margin-top:16px;font-size:14px;color:var(--tinta-2);letter-spacing:-.016em}
+  .intro{margin-top:28px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--tinta-2)}
+  h2{font-size:28px;font-weight:600;letter-spacing:.007em;line-height:1.1428;
+     margin:52px 0 0;padding-top:32px;border-top:1px solid var(--linha)}
+  h3{font-size:19px;font-weight:600;letter-spacing:.012em;margin-top:26px}
+  p{margin-top:14px;color:var(--tinta)}
+  p.sub{color:var(--tinta-2);font-size:15px}
+  ul{margin:16px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+  li{padding-left:22px;position:relative;color:var(--tinta)}
+  li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--roxo)}
+  li b{font-weight:600}
+  /* card sem sombra: separa por contraste, como na apple */
+  .card{background:var(--nevoa);border-radius:18px;padding:26px 28px;margin-top:18px}
+  .mono{font-family:'Azeret Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+  /* Seletor PT · EN · ES — discreto, sem bandeira (bandeira é país, não idioma). */
+  .idiomas{display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:0;color:var(--tinta-2)}
+  .idiomas a{color:var(--tinta-2);padding:4px 1px}
+  .idiomas a:hover{color:var(--roxo);text-decoration:none}
+  .idiomas a[aria-current]{color:var(--tinta);font-weight:600}
+  .nav-in .idiomas{margin-left:auto}
+  footer{border-top:1px solid var(--linha);background:var(--nevoa);padding:40px 0;margin-top:80px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--tinta-2);font-size:13px}
+  @media(max-width:600px){ .wrap,.nav-in{padding:0 20px} main{padding:52px 0 72px} }
+  .q{border-top:1px solid var(--linha);padding:28px 0}
+  .q h2{font-size:21px;line-height:1.19;letter-spacing:.011em;margin:0 0 10px}
+  .q p{color:var(--tinta-2)}
+  .fecho{margin-top:40px;padding:24px;background:var(--nevoa);border-radius:18px}
+</style>
+
+<!-- Medição — mesma tag da home (o botão de opt-out desta página precisa dela). -->
+<script>
+  try { if (localStorage.getItem('sem-analytics') === '1') window['ga-disable-G-11WX5VGRP7'] = true; } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-11WX5VGRP7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-11WX5VGRP7', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  document.addEventListener('click', function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest) return;
+    var a = alvo.closest('a[href*="wa.me"]');
+    if (!a) return;
+    gtag('event', 'contato_whatsapp', { pagina: location.pathname, cta: a.className || 'sem-classe' });
+  });
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/assets/brand-mark.png" width="28" height="28" alt="" /><span>baterponto<span class="tld">.app</span></span></a>
+    <nav class="idiomas" aria-label="Language"><a href="/sobre" data-idioma="pt" hreflang="pt-BR" lang="pt-BR">PT</a><span aria-hidden="true">·</span><a href="/en/about" data-idioma="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">·</span><a href="/es/sobre" data-idioma="es" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">About</span>
+    <h1>About baterponto</h1>
+    <p class="atualizado">Updated December 26, 2026</p>
+
+    <p class="intro">
+      baterponto is a time clock app that runs on the phone your employees already have. Every punch shows up on their screen with its own receipt number, in the same second, and nobody can delete it afterwards.
+    </p>
+
+      <div class="q">
+        <h2>What is baterponto?</h2>
+        <p>It's a time clock app for businesses, on Android and iPhone. Employees open the app on their own phone and clock in. The company follows the punches and each month's timesheets, with no time clock hardware to buy.</p>
+      </div>
+      <div class="q">
+        <h2>How does the record work?</h2>
+        <p>Every punch gets a sequential receipt number, shown on the employee's screen right away. A punch can't be deleted. Corrections exist as a request from the employee, approved by a manager, with the history of the before and after. When the company turns it on, the app asks for a selfie with a two-step liveness check. The selfie image is handled as described in the <a href="/en/privacy">privacy policy</a>.</p>
+      </div>
+      <div class="q">
+        <h2>How much does it cost?</h2>
+        <p>You pay per person who clocks in, per month, with no tiers, no setup fee and no contract. Ask us for the price in your currency on <a href="https://wa.me/556293043053?text=Hi%21%20I%20want%20to%20know%20the%20baterponto%20time%20clock%20app.%20I%20came%20from%20the%20end%20of%20the%20page." target="_blank" rel="noopener">WhatsApp</a>.</p>
+      </div>
+      <div class="q">
+        <h2>Which languages does it support?</h2>
+        <p>The app is available in English, Spanish and Portuguese, and follows the language of each person's phone.</p>
+      </div>
+      <div class="q">
+        <h2>Who makes baterponto?</h2>
+        <p>baterponto is a <a href="https://corpfy.com" rel="noopener">corpfy</a> product. corpfy maintains the app and this website, and is responsible for the product. For employee data, the company using the app is the controller and baterponto acts as a processor, as explained in the <a href="/en/privacy">privacy policy</a>.</p>
+      </div>
+      <div class="q">
+        <h2>Where can I download the app?</h2>
+        <p>It's listed as baterponto on <a href="https://play.google.com/store/apps/details?id=br.com.corpflix.ponto&amp;hl=en" target="_blank" rel="noopener">Google Play</a> and the <a href="https://apps.apple.com/app/id6795568588" target="_blank" rel="noopener">App Store</a>.</p>
+      </div>
+      <div class="q">
+        <h2>What doesn't baterponto do yet?</h2>
+        <p>There's no ready-made payroll integration, and the app doesn't send push notifications. We also don't publish customer numbers or certifications: the product is new and we have none to claim.</p>
+      </div>
+
+    <div class="fecho">
+      <p>
+        Want to see it in action? <a href="/en/#app">Try the app on our homepage</a> or <a href="https://wa.me/556293043053?text=Hi%21%20I%20want%20to%20know%20the%20baterponto%20time%20clock%20app.%20I%20came%20from%20the%20end%20of%20the%20page." target="_blank" rel="noopener">talk to us on WhatsApp</a>.
+      </p>
+      <p class="sub">See also: <a href="/en/privacy">Privacy</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 baterponto · time clock app for businesses</span>
+    <nav class="idiomas" aria-label="Language"><a href="/sobre" data-idioma="pt" hreflang="pt-BR" lang="pt-BR">PT</a><span aria-hidden="true">·</span><a href="/en/about" data-idioma="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">·</span><a href="/es/sobre" data-idioma="es" hreflang="es" lang="es">ES</a></nav>
+    <a href="/en/">← Back to the site</a>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.baterponto.app/en/about#pagina",
+      "url": "https://www.baterponto.app/en/about",
+      "name": "About baterponto: what it is and who makes it",
+      "inLanguage": "en",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "publisher": { "@id": "https://www.baterponto.app/#organizacao" },
+      "about": { "@id": "https://www.baterponto.app/en/#app" },
+      "mainEntity": { "@id": "https://www.baterponto.app/#organizacao" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.baterponto.app/#organizacao",
+      "name": "baterponto",
+      "url": "https://www.baterponto.app/",
+      "logo": "https://www.baterponto.app/assets/brand-mark.png",
+      "parentOrganization": { "@type": "Organization", "name": "corpfy", "url": "https://corpfy.com" },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=br.com.corpflix.ponto",
+        "https://apps.apple.com/app/id6795568588"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.baterponto.app/en/#app",
+      "name": "baterponto",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS",
+      "inLanguage": "en",
+      "url": "https://www.baterponto.app/en/",
+      "publisher": { "@id": "https://www.baterponto.app/#organizacao" }
+    }
+  ]
+}
+</script>
+</body>
+</html>

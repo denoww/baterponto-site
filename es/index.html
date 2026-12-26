@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>App de control horario desde el celular | baterponto</title>
+<meta name="description" content="Control horario desde el celular del empleado: selfie con prueba de vida, geocerca, modo sin conexión y comprobante al instante. Sin permanencia." />
+
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://www.baterponto.app/es/" />
+<link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/" />
+<link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/" />
+<link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/" />
+<link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/" />
+<!-- Idioma: síncrono y ANTES de cualquier CSS, a propósito — redirige antes de pintar. -->
+<script src="/assets/idioma.js"></script>
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#000000" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="baterponto" />
+<meta property="og:title" content="baterponto — se marca en el celular, la prueba sale al instante" />
+<meta property="og:description" content="Control horario para cualquier empresa. Comprobante con número secuencial al instante, registro inmutable y funciona sin internet." />
+<meta property="og:url" content="https://www.baterponto.app/es/" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Empleada marcando asistencia desde el celular — baterponto.app" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="baterponto — se marca en el celular, la prueba sale al instante" />
+<meta name="twitter:description" content="Control horario para cualquier empresa. Comprobante con número secuencial al instante, registro inmutable y funciona sin internet." />
+<meta name="twitter:image" content="https://www.baterponto.app/assets/og.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Azeret+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="/assets/hero.jpg" fetchpriority="high" />
+
+<style>
+/* =========================================================================
+   baterponto — sistema visual
+   Gramática: apple.com. Superfícies que alternam (branco → névoa → preto),
+   tipografia display gigante com tracking negativo, campos de cor saturados,
+   pill buttons, vidro fosco, e movimento que só sobe 30px e some.
+   A marca continua roxa; o que mudou é a compostura.
+   ========================================================================= */
+:root{
+  /* superfícies */
+  --branco:#fff;
+  --nevoa:#f5f5f7;      /* o cinza que sustenta metade da apple.com */
+  --preto:#000;
+  --carvao:#0b0a0e;
+
+  /* tinta */
+  --tinta:#1d1d1f;      /* texto primário sobre claro */
+  --tinta-2:#6e6e73;    /* secundário sobre claro */
+  --claro:#f5f5f7;      /* texto primário sobre escuro */
+  --claro-2:#a1a1a6;    /* secundário sobre escuro */
+
+  /* marca */
+  --roxo:#7C3AED;
+  --roxo-vivo:#A855F7;
+  --roxo-esc:#6D28D9;
+  --roxo-leve:#F1EBFE;
+  --verde:#1E9E63;
+  --verde-vivo:#3DD68C;
+
+  --linha:rgba(0,0,0,.12);
+  --linha-esc:rgba(255,255,255,.14);
+
+  --max:1120px;
+  --larg:1260px;        /* apple nova: min(87.5vw, 1260px) */
+  --nav-h:52px;         /* local nav de produto (a global deles é 44px) */
+
+  /* curvas literais do CSS de produção da apple */
+  --ease:cubic-bezier(.45,0,.55,1);        /* reveal de conteúdo — a principal */
+  --ease-hover:cubic-bezier(.25,.1,.3,1);  /* transform em hover */
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--branco); color:var(--tinta);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;
+  /* 17px / 25px / -.022em — o corpo exato da apple (SF Pro *Text*, abaixo de 20px) */
+  font-size:17px; line-height:1.4705882353; letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  font-optical-sizing:auto;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--roxo-vivo);outline-offset:3px;border-radius:6px}
+::selection{background:var(--roxo);color:#fff}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.wrap-larg{width:100%;max-width:var(--larg);margin:0 auto;padding:0 24px}
+.mono{font-family:'Azeret Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- ESCALA TIPOGRÁFICA ----------
+   Régua copiada da tabela real da apple. O tracking NÃO é monotônico:
+   fica negativo no display grande (80px → -.015em), passa por ZERO em 40px,
+   vira POSITIVO entre 21 e 32px, e despenca pra -.022em em 17px — porque
+   abaixo de 20px eles trocam SF Pro Display por SF Pro Text.
+   Peso de título é 600 (semibold), nunca 700. */
+.t-hero{font-size:clamp(48px,4.53vw + 14.8px,80px);font-weight:600;line-height:1.05;letter-spacing:-.015em}
+.t-sec {font-size:clamp(32px,2.3vw + 15px,48px);font-weight:600;line-height:1.0834933333;letter-spacing:-.003em}
+.t-sub {font-size:clamp(28px,1.6vw + 18px,40px);font-weight:600;line-height:1.1;letter-spacing:.004em}
+.t-tile{font-size:clamp(24px,1vw + 18px,28px);font-weight:600;line-height:1.1428571429;letter-spacing:.007em}
+.lead{font-size:clamp(19px,.5vw + 17px,21px);line-height:1.381002381;letter-spacing:.011em;color:var(--tinta-2);font-weight:400}
+.lead-esc{color:var(--claro-2)}
+
+/* eyebrow: grande e semibold, NÃO caixa-alta minúscula — a assinatura das feature pages */
+.eyebrow{
+  display:block;font-size:21px;font-weight:600;letter-spacing:.011em;line-height:1.19;
+  color:var(--roxo);margin-bottom:8px;
+}
+.eyebrow-esc{color:var(--roxo-vivo)}
+
+/* ---------- BOTÕES PILL ----------
+   radius 980px, padding 12/22, 17px peso 400, altura 44px. A apple NÃO
+   escala o botão no hover — só troca a cor de fundo, em .1s linear. */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-size:17px;font-weight:400;letter-spacing:-.022em;line-height:1.17647;
+  padding:12px 22px;min-width:70px;border-radius:980px;border:0;cursor:pointer;white-space:nowrap;
+  transition:background-color .1s linear,color .1s linear,border-color .1s linear,opacity .1s linear;
+}
+.btn svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+.btn-roxo{background:var(--roxo);color:#fff}
+.btn-roxo:hover{background:var(--roxo-esc)}
+.btn-linha{background:transparent;color:var(--roxo);border:1px solid rgba(124,58,237,.4)}
+.btn-linha:hover{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+.btn-claro{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px)}
+.btn-claro:hover{background:rgba(255,255,255,.24)}
+.btn-branco{background:#fff;color:var(--tinta)}
+.btn-branco:hover{background:#f0f0f2}
+
+/* link com chevron — o "Saiba mais >" da apple */
+.link-mais{color:var(--roxo);font-size:17px;font-weight:400;display:inline-flex;align-items:center;gap:3px}
+.link-mais::after{content:"›";font-size:21px;line-height:1;transition:transform .28s var(--ease)}
+.link-mais:hover::after{transform:translateX(3px)}
+
+/* ---------- NAV DE VIDRO ---------- */
+.nav{
+  position:sticky;top:0;z-index:100;height:var(--nav-h);
+  background:rgba(255,255,255,.72);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);max-width:var(--larg);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.brand-mark{width:24px;height:24px;border-radius:6px;flex-shrink:0}
+.brand .tld{color:var(--roxo)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:13px;font-weight:400;color:var(--tinta);opacity:.85;transition:opacity .2s}
+.nav-links a:hover{opacity:1;color:var(--roxo)}
+.nav-cta{
+  background:var(--roxo);color:#fff;padding:6px 14px;border-radius:980px;
+  font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;
+  transition:background .25s var(--ease)
+}
+.nav-cta:hover{background:var(--roxo-esc)}
+/* Seletor PT · EN · ES — discreto, sem bandeira (bandeira é país, não idioma). Fica em
+   .nav-acoes, não em .nav-links, porque .nav-links some abaixo de 860px. */
+.idiomas{display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:0;color:var(--tinta-2)}
+.idiomas a{color:var(--tinta-2);padding:4px 1px;transition:color .2s}
+.idiomas a:hover{color:var(--roxo)}
+.idiomas a[aria-current]{color:var(--tinta);font-weight:600}
+.nav-acoes .idiomas{margin-right:4px}
+.nav-cta svg{width:14px;height:14px;fill:currentColor}
+/* Agrupa as duas ações num filho só. O .nav-in é space-between com 3 filhos
+   (brand / nav-links / ações); pendurar o "Entrar" como 4º filho redistribuiria
+   os gaps e deslocaria o nav-links do lugar. */
+.nav-acoes{display:flex;align-items:center;gap:10px}
+/* "Entrar" é OUTLINE de propósito: o WhatsApp é o CTA primário (sólido, para quem
+   ainda não é cliente) e o login serve quem JÁ é. Mesma métrica do .nav-cta para os
+   dois pills casarem. Fica FORA do .nav-links: assim sobrevive ao mobile, que é
+   justamente onde o cliente logado procura por ele. */
+.nav-entrar{
+  color:var(--roxo);padding:6px 14px;border-radius:980px;
+  font-size:13px;font-weight:500;display:inline-flex;align-items:center;
+  border:1px solid rgba(124,58,237,.4);
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)
+}
+.nav-entrar:hover{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+@media(max-width:860px){ .nav-links{display:none} }
+section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:min(92vh,860px);display:flex;align-items:center;
+  background:#3B0FA0;overflow:hidden;
+}
+/* 88%: na pose nova o braço sobe ESTENDIDO e o celular cai bem no meio do H1.
+   Empurrar o enquadramento pra direita tira o aparelho de trás do texto. */
+.hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% center;
+}
+/* véu que garante contraste do texto sobre a foto em qualquer viewport */
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg, rgba(30,4,74,.96) 0%, rgba(45,10,105,.86) 40%, rgba(59,15,160,.2) 66%, transparent 80%);
+}
+.hero-in{position:relative;z-index:2;padding:120px 0 130px;width:100%}
+.hero-txt{max-width:640px}
+.hero h1{color:#fff;margin-top:8px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#D8B4FE}
+.hero .lead{margin-top:24px;color:#D9CFF2;max-width:30ch}
+.hero-acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.hero-nota{
+  margin-top:30px;font-size:14px;color:#B6A6D9;display:flex;align-items:center;gap:9px;letter-spacing:0
+}
+.hero-nota b{width:7px;height:7px;border-radius:50%;background:var(--verde-vivo);flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(61,214,140,.6);animation:pulso 2.6s infinite}
+@keyframes pulso{
+  0%{box-shadow:0 0 0 0 rgba(61,214,140,.55)}
+  70%{box-shadow:0 0 0 9px rgba(61,214,140,0)}
+  100%{box-shadow:0 0 0 0 rgba(61,214,140,0)}
+}
+/* No mobile a foto NÃO fica de fundo: vira um bloco próprio embaixo do texto.
+   Retrato atrás de headline = rosto borrado e texto sujo. column-reverse põe
+   o texto em cima (campo roxo sólido) e a foto inteira embaixo, sem véu. */
+@media(max-width:900px){
+  .hero{min-height:auto;display:flex;flex-direction:column-reverse;align-items:stretch}
+  .hero::after{display:none}
+  .hero-bg{position:relative;width:100%;height:min(56vw,320px);object-position:center 10%}
+  .hero-in{padding:76px 0 64px}
+  .hero .lead{max-width:none}
+  .hero-nota{align-items:flex-start}
+  .hero-nota b{margin-top:7px}
+}
+
+/* ---------- SEÇÕES ----------
+   144 / 120 / 112px — o respiro literal da apple. Zero borda entre seções:
+   o divisor é o contraste de fundo (branco ↔ névoa). */
+.sec{padding:144px 0}
+@media(max-width:1068px){ .sec{padding:120px 0} }
+@media(max-width:734px){ .sec{padding:112px 0} }
+.sec-nevoa{background:var(--nevoa)}
+.sec-preta{background:var(--preto);color:var(--claro)}
+.sec-preta .lead{color:var(--claro-2)}
+.cab{max-width:720px}
+.cab-centro{margin:0 auto;text-align:center}
+.cab .lead{margin-top:20px}
+.cab h2{text-wrap:balance}
+
+/* ---------- PALCO DO APP (demo interativa) ---------- */
+.palco{background:var(--nevoa);padding:clamp(76px,9vw,118px) 0}
+.palco-grid{display:grid;grid-template-columns:1fr 420px;gap:72px;align-items:center;max-width:1060px;margin:0 auto}
+@media(max-width:940px){ .palco-grid{grid-template-columns:1fr;gap:48px;max-width:460px} }
+.palco-txt h2{margin-top:2px}
+.palco-txt .lead{margin-top:20px}
+.palco-marcas{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+.palco-marcas li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--tinta-2);line-height:1.45}
+.palco-marcas svg{width:20px;height:20px;flex-shrink:0;margin-top:1px;stroke:var(--roxo);fill:none;stroke-width:2}
+
+/* o "aparelho": cartão branco com sombra de produto */
+.device{
+  position:relative;background:#fff;border-radius:28px;padding:30px 28px 28px;
+  box-shadow:0 4px 12px rgba(0,0,0,.04), 0 30px 70px -24px rgba(29,29,31,.26);
+}
+.dev-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dev-top .who{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.dev-top .who span{display:block;font-weight:400;color:var(--tinta-2);font-size:13px;margin-top:1px;letter-spacing:0}
+.estado{
+  font-size:11px;font-weight:500;letter-spacing:.02em;
+  color:#12603d;background:rgba(30,158,99,.10);border:1px solid rgba(30,158,99,.2);
+  padding:5px 11px;border-radius:980px;white-space:nowrap
+}
+.relogio{margin:28px 0 6px;text-align:center}
+.relogio .hora{
+  font-size:clamp(50px,8vw,66px);font-weight:600;letter-spacing:-.05em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.relogio .hora .seg{color:var(--roxo)}
+.relogio .data{margin-top:10px;font-size:14px;color:var(--tinta-2);letter-spacing:0}
+
+.prox{display:flex;justify-content:space-between;gap:14px;margin:26px 0 22px;
+      padding:18px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.prox div{flex:1}
+.prox .k{font-size:12px;letter-spacing:0;color:var(--tinta-2)}
+.prox .v{font-size:16px;font-weight:600;margin-top:5px;letter-spacing:-.015em}
+.prox .v.saldo{color:var(--verde)}
+
+.cfg{display:flex;align-items:flex-start;gap:11px;margin:0 0 18px;cursor:pointer}
+.cfg input{position:absolute;opacity:0;width:0;height:0}
+.cfg .sw{width:40px;height:24px;border-radius:980px;background:#e0dee4;flex-shrink:0;position:relative;
+         transition:background .25s var(--ease);margin-top:1px}
+.cfg .sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+                background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:transform .25s var(--ease)}
+.cfg input:checked + .sw{background:var(--roxo)}
+.cfg input:checked + .sw::after{transform:translateX(16px)}
+.cfg input:focus-visible + .sw{outline:3px solid var(--roxo-vivo);outline-offset:2px}
+.cfg .txt{font-size:13.5px;line-height:1.4;color:var(--tinta);font-weight:500;letter-spacing:-.005em}
+.cfg .txt small{display:block;font-weight:400;color:var(--tinta-2);font-size:12.5px;margin-top:2px}
+
+.bater{
+  width:100%;justify-content:center;font-size:17px;padding:17px;border-radius:14px;
+  background:var(--roxo);color:#fff;font-weight:500;border:0;cursor:pointer;font-family:inherit;
+  letter-spacing:-.01em;transition:background .25s var(--ease),opacity .25s var(--ease),transform .2s var(--ease);
+}
+.bater:hover:not(:disabled){background:var(--roxo-esc)}
+.bater:active:not(:disabled){transform:scale(.985)}
+.bater:disabled{opacity:.5;cursor:not-allowed}
+
+/* overlay de câmera */
+.cam{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:#0b0a0e;
+     display:none;flex-direction:column;z-index:5}
+.cam.on{display:flex}
+.cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam-mask{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.cam-oval{width:58%;max-width:210px;aspect-ratio:3/4;border-radius:50%;border:2px solid var(--roxo-vivo);
+          box-shadow:0 0 0 2000px rgba(11,10,14,.74);transition:border-color .25s var(--ease)}
+.cam.capturou .cam-oval{border-color:var(--verde-vivo)}
+.cam-ui{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:24px;color:#fff}
+.cam-passo{font-size:12px;font-weight:500;letter-spacing:.04em;color:#C9A6F0;text-align:center}
+.cam-tit{text-align:center;font-weight:600;font-size:17px;margin-top:5px;letter-spacing:-.015em}
+.cam-fim{margin-top:auto;text-align:center}
+.cam-inst{font-size:16px;font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.cam-cont{font-size:38px;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums;
+          text-shadow:0 2px 14px rgba(0,0,0,.6);min-height:46px;letter-spacing:-.03em}
+.cam-priv{font-size:12px;color:#a1a1a6;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+.cam-priv svg{width:12px;height:12px;stroke:#a1a1a6;fill:none;stroke-width:2}
+.cam-cancel{margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+            color:#fff;font-family:inherit;font-size:14px;font-weight:500;padding:10px 20px;border-radius:980px;cursor:pointer;
+            transition:background .25s var(--ease)}
+.cam-cancel:hover{background:rgba(255,255,255,.24)}
+.cam.erro .cam-mask,.cam.erro .cam-passo,.cam.erro .cam-tit{display:none}
+.cam-erro{margin:auto;text-align:center;max-width:34ch}
+.cam-erro p{font-size:14.5px;line-height:1.55;color:#d6d6da}
+.cam-erro b{display:block;font-size:17px;color:#fff;margin-bottom:8px;letter-spacing:-.015em}
+
+.fita-thumbs{display:flex;gap:8px;justify-content:center;padding:12px 0 2px}
+.fita-thumbs img{width:52px;height:64px;object-fit:cover;border-radius:5px;border:1px solid var(--linha);transform:scaleX(-1)}
+.fita-thumbs.vazio{display:none}
+
+.hoje{margin-top:22px}
+.hoje .lbl{font-size:13px;color:var(--tinta-2);margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;min-height:32px}
+.pill{font-family:'Azeret Mono',monospace;font-size:11.5px;font-weight:500;
+      color:#12603d;background:rgba(30,158,99,.10);border:1px solid rgba(30,158,99,.22);
+      padding:6px 11px;border-radius:980px;animation:pop .32s var(--ease)}
+.pills .vazio{font-family:inherit;font-size:13.5px;color:var(--tinta-2);border:0;background:none;padding:6px 0}
+@keyframes pop{from{opacity:0;transform:translateY(-5px) scale(.96)}to{opacity:1;transform:none}}
+
+/* comprovante */
+.fita-area{margin-top:22px;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.fita-area.aberta{grid-template-rows:1fr}
+.fita-clip{overflow:hidden}
+.fita-tray{background:var(--nevoa);border-radius:16px;padding:16px 10px 18px;margin-top:4px}
+.fita{
+  position:relative;background:#fff;border-radius:3px;
+  padding:20px 20px 24px;margin:0 6px;transform:rotate(-.4deg);
+  box-shadow:0 10px 26px -14px rgba(0,0,0,.3);
+  font-family:'Azeret Mono',monospace;font-size:12px;line-height:1.85;color:var(--tinta);
+  letter-spacing:0;
+}
+.fita::before,.fita::after{
+  content:"";position:absolute;left:0;right:0;height:7px;
+  background:radial-gradient(circle at 5px 0, transparent 0 5px, #fff 5px);
+  background-size:12px 7px;background-repeat:repeat-x;
+}
+.fita::before{top:-6px;transform:rotate(180deg)}
+.fita::after{bottom:-6px}
+.fita .marca{text-align:center;font-weight:700;letter-spacing:.06em;padding-bottom:12px}
+.fita hr{border:0;border-top:1px dashed var(--linha);margin:0}
+.fita .tipo{text-align:center;font-weight:700;font-size:16px;letter-spacing:.04em;padding:14px 0 4px}
+.fita .quando{text-align:center;color:var(--tinta-2);padding-bottom:14px;font-size:11.5px}
+.fita .row{display:flex;justify-content:space-between;gap:16px}
+.fita .row span:last-child{font-weight:700}
+.fita .rows{padding:12px 0}
+.fita .selo{text-align:center;padding-top:13px;color:var(--verde);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase}
+
+/* ---------- FAIXA: O DÍPTICO ----------
+   A imagem agora tem DOIS quadros (a pessoa batendo + a tela reconhecendo), e é
+   ela que conta a história. Por isso o texto saiu de cima da foto: sobreposição
+   taparia justamente a tela do app, que é o que vende. Título em cima, imagem
+   inteira embaixo — e nada de object-fit:cover recortando um dos quadros. */
+.faixa{position:relative;width:100%;background:#0b0a0e;padding:clamp(76px,9vw,120px) 0 0;overflow:hidden}
+.faixa-txt{text-align:center;padding-bottom:clamp(44px,5vw,64px)}
+.faixa-txt h2{color:#fff;max-width:20ch;margin:0 auto;text-wrap:balance}
+.faixa-txt .eyebrow{color:var(--roxo-vivo)}
+.faixa-txt p{margin:20px auto 0;color:var(--claro-2);max-width:48ch;font-size:clamp(17px,1.8vw,21px);line-height:1.45}
+.faixa-fig{margin:0;width:100%;max-width:1400px;margin-inline:auto;padding:0 24px}
+.faixa-fig img{width:100%;height:auto;display:block;border-radius:24px 24px 0 0}
+@media(max-width:600px){ .faixa-fig{padding:0 16px} }
+
+/* ---------- NSR / PROVA (seção preta) ---------- */
+.prova-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+@media(max-width:940px){ .prova-grid{grid-template-columns:1fr;gap:48px} }
+.prova-lista{margin-top:30px;display:flex;flex-direction:column;gap:15px}
+.prova-lista li{list-style:none;display:flex;gap:13px;font-size:16.5px;color:var(--claro);line-height:1.5;letter-spacing:-.01em}
+.prova-lista svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;stroke:var(--roxo-vivo);fill:none;stroke-width:2.2}
+.nsr-card{
+  background:linear-gradient(160deg, rgba(124,58,237,.22), rgba(255,255,255,.03) 60%);
+  border:1px solid var(--linha-esc);border-radius:28px;padding:44px 40px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.nsr-card .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--claro-2);font-weight:500}
+.nsr-card .big{
+  font-family:'Azeret Mono',monospace;font-size:clamp(42px,6vw,62px);font-weight:700;
+  letter-spacing:-.04em;margin-top:12px;color:#fff;
+  background:linear-gradient(180deg,#fff,#C9A6F0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nsr-card .div{height:1px;background:var(--linha-esc);margin:30px 0}
+.nsr-card .fala{
+  margin-top:16px;font-size:16px;color:#fff;line-height:1.5;
+  border-left:2px solid var(--roxo-vivo);padding-left:14px;
+}
+.nsr-card p.pos{margin-top:16px;font-size:15px;color:var(--claro-2);line-height:1.55}
+
+/* ---------- PASSOS ---------- */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+@media(max-width:860px){ .passos{grid-template-columns:1fr} }
+.passo{background:var(--nevoa);border-radius:24px;padding:40px 34px}
+.passo .n{
+  width:34px;height:34px;border-radius:50%;background:var(--roxo);color:#fff;
+  display:grid;place-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;
+}
+.passo h3{font-size:21px;font-weight:600;margin-top:22px;letter-spacing:-.02em}
+.passo p{margin-top:10px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.passo .mono{font-size:14px;color:var(--roxo-esc)}
+
+/* ---------- BENTO ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px}
+/* radius 28px e ZERO sombra — na apple o card se separa do fundo por contraste
+   de cor (branco sobre névoa), nunca por box-shadow. */
+.tile{
+  position:relative;border-radius:28px;overflow:hidden;background:var(--branco);
+  min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;
+  box-shadow:none;
+}
+.tile-foto{grid-column:span 2}
+.tile-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+               transition:transform .5s var(--ease-hover)}
+.tile-foto:hover img{transform:scale(1.04)}
+.tile-foto::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(transparent 38%, rgba(0,0,0,.72));
+}
+/* Tile de díptico: o véu vem da ESQUERDA, não de baixo. Um véu inferior cairia
+   exatamente sobre o comprovante (NSR) do quadro 2 — que é o que a peça vende.
+   Aqui ele escurece só o lado da foto e deixa a tela do app intacta. */
+.tile-dip::after{
+  background:linear-gradient(100deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.66) 34%, rgba(0,0,0,.12) 52%, transparent 62%);
+}
+.tile-dip .tile-txt{max-width:56%}
+@media(max-width:640px){
+  /* no celular o díptico fica pequeno demais pra ler a tela: mostra só a foto,
+     e o quadro 2 continua na seção "Prova de vida" em tamanho cheio */
+  .tile-dip img{object-position:left center;width:200%;max-width:none}
+  .tile-dip::after{background:linear-gradient(transparent 38%, rgba(0,0,0,.72))}
+  .tile-dip .tile-txt{max-width:100%}
+}
+.tile-foto .tile-txt{position:relative;z-index:2;color:#fff}
+.tile-foto .tile-txt p{color:rgba(255,255,255,.82)}
+/* sobre foto a eyebrow vai de BRANCO: o roxo da marca some no ciano do geofence
+   e no âmbar do espelho. Cor de marca só onde ela é legível. */
+.tile-foto .tile-eyebrow{color:rgba(255,255,255,.92)}
+.tile-txt{padding:34px}
+.tile-txt h3{margin-top:4px}
+.tile-txt p{margin-top:10px;font-size:16px;line-height:1.5;color:var(--tinta-2);max-width:38ch}
+.tile-eyebrow{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--roxo-vivo)}
+.tile-flat{grid-column:span 2;background:var(--branco);border:1px solid var(--linha);justify-content:center;min-height:220px}
+.tile-flat .tile-eyebrow{color:var(--roxo)}
+.tile-flat .ic{width:44px;height:44px;border-radius:12px;background:var(--roxo-leve);display:grid;place-items:center;margin-bottom:18px}
+.tile-flat .ic svg{width:22px;height:22px;stroke:var(--roxo-esc);fill:none;stroke-width:1.9}
+@media(max-width:940px){
+  .bento{grid-template-columns:1fr}
+  .tile-foto,.tile-flat{grid-column:span 1}
+  .tile{min-height:340px}
+}
+
+/* ---------- ESPECTRO DE SETORES ---------- */
+.espectro{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.setor{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:2/3;background:var(--nevoa)}
+.setor img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-hover)}
+.setor:hover img{transform:scale(1.05)}
+.setor::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%, rgba(0,0,0,.6))}
+.setor span{
+  position:absolute;left:22px;bottom:20px;z-index:2;color:#fff;
+  font-size:19px;font-weight:600;letter-spacing:-.02em;
+}
+/* No mobile isto era um carrossel horizontal (68vw + scroll-snap x mandatory).
+   Os cards têm ~600px de altura, então o dedo subia SEMPRE em cima de um contêiner
+   de scroll horizontal: o Chrome no Android ficava decidindo entre rolar a página
+   ou o carrossel e o gesto diagonal prendia no snap — a página "travava".
+   São 4 fotos. Grade 2x2 resolve, sem gesto concorrente. */
+@media(max-width:900px){
+  .espectro{grid-template-columns:repeat(2,1fr);gap:12px}
+  .setor span{left:14px;bottom:12px;font-size:16px}
+}
+@media(max-width:420px){
+  .espectro{gap:10px}
+  .setor span{font-size:15px}
+}
+
+/* ---------- KIOSK ----------
+   Seção preta: a foto do kiosk tem campo roxo saturado, e o preto quebra o
+   ritmo branco→névoa antes do espelho. Mesma grade do .esp. */
+.kiosk{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+@media(max-width:940px){ .kiosk{grid-template-columns:1fr;gap:44px} }
+.kiosk-foto{width:100%;border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+/* recorte 4/5 sobre a foto 2:3: mantém o tablet E o rosto no enquadramento
+   (o olhar dele na tela é o assunto da imagem — perdê-lo esvazia a seção) */
+.kiosk-foto img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+@media(max-width:940px){ .kiosk-foto{aspect-ratio:3/2} .kiosk-foto img{object-position:center 30%} }
+.kiosk-lista{margin-top:30px;display:flex;flex-direction:column;gap:16px}
+.kiosk-lista li{list-style:none;display:flex;gap:13px;font-size:16.5px;color:var(--claro);line-height:1.5;letter-spacing:-.01em}
+.kiosk-lista svg{width:20px;height:20px;flex-shrink:0;margin-top:3px;stroke:var(--roxo-vivo);fill:none;stroke-width:2.2}
+.kiosk-lista b{color:#fff;font-weight:600}
+/* a nota que vende o produto ao gestor E ao funcionário ao mesmo tempo */
+.kiosk-nota{
+  margin-top:28px;padding:18px 20px;border-radius:16px;
+  background:rgba(124,58,237,.14);border:1px solid var(--linha-esc);
+  font-size:15px;line-height:1.55;color:var(--claro);letter-spacing:-.01em;
+}
+.kiosk-nota b{color:#fff;font-weight:600}
+
+/* ---------- ESPELHO ---------- */
+.esp{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+@media(max-width:940px){ .esp{grid-template-columns:1fr;gap:48px} }
+.esp-card{background:#fff;border-radius:24px;overflow:hidden;
+          box-shadow:0 4px 10px rgba(0,0,0,.03),0 30px 60px -34px rgba(0,0,0,.28)}
+.esp-top{padding:24px 26px;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.esp-top .k{font-size:14px;color:var(--tinta-2)}
+.esp-top .v{font-size:26px;font-weight:600;color:var(--verde);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.esp-row{display:flex;align-items:center;gap:14px;padding:16px 26px;border-bottom:1px solid var(--linha);font-size:14px}
+.esp-row:last-child{border-bottom:0}
+.esp-dia{font-size:13.5px;color:var(--tinta-2);width:64px;flex-shrink:0}
+.esp-st{font-size:12px;font-weight:500;padding:4px 10px;border-radius:980px;white-space:nowrap}
+.st-ok{color:#12603d;background:rgba(30,158,99,.11)}
+.st-inc{color:#8a5a00;background:rgba(214,158,46,.16)}
+.st-fer{color:var(--roxo-esc);background:var(--roxo-leve)}
+.esp-h{margin-left:auto;font-size:13.5px;color:var(--tinta-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.esp-h b{color:var(--tinta);font-weight:600}
+.esp-foto{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 32%;border-radius:24px;margin-bottom:32px}
+
+/* ---------- NOTA HONESTA ---------- */
+.nota{
+  max-width:820px;margin:0 auto;background:var(--nevoa);border-radius:28px;padding:52px 48px;text-align:center;
+}
+.nota h3{font-size:clamp(24px,2.8vw,32px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.nota p{margin-top:18px;font-size:17px;line-height:1.55;color:var(--tinta-2);max-width:58ch;margin-left:auto;margin-right:auto}
+.nota .cit{
+  margin-top:26px;font-family:'Azeret Mono',monospace;font-size:13px;color:var(--roxo-esc);line-height:1.75;
+  background:#fff;border-radius:14px;padding:20px 24px;text-align:left;letter-spacing:0;
+}
+@media(max-width:600px){ .nota{padding:40px 26px} }
+
+/* ---------- PREÇO ---------- */
+.planos{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:20px;margin-top:64px;align-items:center}
+@media(max-width:940px){ .planos{grid-template-columns:1fr;gap:18px} }
+.plano{background:var(--branco);border:1px solid var(--linha);border-radius:28px;padding:38px 32px;height:100%}
+.plano .nome{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+.plano .valor{margin-top:20px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.plano .valor .n{font-size:52px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.plano .valor .cifra{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.plano .valor .palavra{font-size:46px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.plano .valor .u{font-size:14px;color:var(--tinta-2);line-height:1.25;letter-spacing:0}
+.plano .desc{margin-top:16px;font-size:15.5px;line-height:1.5;color:var(--tinta-2)}
+.plano ul{margin-top:24px;display:flex;flex-direction:column;gap:12px;list-style:none}
+.plano li{display:flex;gap:11px;font-size:15.5px;line-height:1.45;color:var(--tinta)}
+.plano li svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;stroke:var(--verde);fill:none;stroke-width:2.6}
+.plano .btn{width:100%;margin-top:28px}
+.plano.destaque{
+  background:var(--preto);color:var(--claro);border-color:var(--preto);padding:48px 36px;
+  box-shadow:0 40px 80px -38px rgba(0,0,0,.65);position:relative;
+}
+.plano.destaque .nome{color:var(--roxo-vivo)}
+.plano.destaque .valor .n{color:#fff;font-size:66px}
+.plano.destaque .valor .cifra{color:#fff;font-size:28px}
+.plano.destaque .valor .u,.plano.destaque .desc{color:var(--claro-2)}
+.plano.destaque li{color:var(--claro)}
+.plano.destaque li svg{stroke:var(--verde-vivo)}
+.plano-badge{
+  position:absolute;top:-13px;left:36px;background:var(--roxo);color:#fff;
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:7px 14px;border-radius:980px;
+}
+
+.calc{margin-top:24px;background:var(--branco);border:1px solid var(--linha);border-radius:28px;padding:40px 36px}
+.calc-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.calc-top .lbl{font-size:16px;color:var(--tinta-2)}
+.calc-top .lbl b{color:var(--tinta);font-weight:600}
+.calc-total{
+  font-size:clamp(32px,4.4vw,46px);font-weight:700;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;line-height:1;
+}
+.calc-total .cifra{font-size:.5em;font-weight:600;letter-spacing:-.02em;margin-right:3px}
+.calc-total small{font-size:15px;font-weight:400;color:var(--tinta-2);letter-spacing:0}
+.calc input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;margin:30px 0 10px;
+  border-radius:980px;background:linear-gradient(var(--roxo),var(--roxo)) 0/var(--pct,10%) 100% no-repeat #e5e3e9;cursor:pointer;
+}
+.calc input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;
+  border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.22);cursor:grab;
+}
+.calc input[type=range]::-moz-range-thumb{
+  width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.08);
+  box-shadow:0 2px 8px rgba(0,0,0,.22);cursor:grab;
+}
+.calc .escala{display:flex;justify-content:space-between;font-size:12.5px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.calc .faixa-nota{margin-top:26px;padding-top:22px;border-top:1px solid var(--linha);font-size:15.5px;line-height:1.55;color:var(--tinta-2)}
+.calc .faixa-nota b{color:var(--tinta);font-weight:600}
+.calc .faixa-nota .mono{color:var(--roxo-esc);font-size:14px}
+
+.naos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+@media(max-width:860px){ .naos{grid-template-columns:1fr} }
+.nao{border-radius:24px;padding:30px 28px;background:var(--branco);border:1px solid var(--linha)}
+.nao h4{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.nao p{margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--tinta-2)}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:800px;margin:56px auto 0}
+.qa{border-bottom:1px solid var(--linha)}
+.qa:first-child{border-top:1px solid var(--linha)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;
+           background:none;border:0;cursor:pointer;font-family:inherit;color:var(--tinta);
+           font-size:19px;font-weight:500;letter-spacing:-.02em;text-align:left;padding:26px 2px}
+.qa .ic{color:var(--roxo);font-size:24px;font-weight:300;transition:transform .3s var(--ease);flex-shrink:0;line-height:1}
+.qa.on .ic{transform:rotate(45deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease)}
+.qa.on .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{font-size:16.5px;line-height:1.6;color:var(--tinta-2);padding:0 2px 28px;max-width:66ch}
+
+/* ---------- CTA FINAL ---------- */
+.cta{
+  position:relative;text-align:center;padding:clamp(96px,12vw,150px) 0;
+  background:
+    radial-gradient(1200px 600px at 50% 0%, rgba(124,58,237,.5), transparent 65%),
+    radial-gradient(900px 500px at 80% 100%, rgba(168,85,247,.28), transparent 60%),
+    #0b0a0e;
+  color:var(--claro);overflow:hidden;
+}
+.cta h2{color:#fff;margin-top:6px;text-wrap:balance}
+.cta h2 em{font-style:normal;color:#D8B4FE}
+.cta p{margin:22px auto 38px;font-size:clamp(17px,1.8vw,21px);line-height:1.5;color:var(--claro-2);max-width:50ch}
+.cta-acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* Endereços das lojas sob o CTA: informação de serviço (o funcionário mandado pelo
+   patrão), não competição com o WhatsApp — por isso small e sem pill. */
+.cta-lojas{margin:26px auto 0;font-size:14px;color:var(--claro-2);max-width:60ch}
+.cta-lojas a{color:#D8B4FE;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- FOOTER ---------- */
+.ft{background:var(--nevoa);padding:52px 0 46px;border-top:1px solid var(--linha)}
+.ft-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ft small{color:var(--tinta-2);font-size:13px;line-height:1.6}
+/* só o link legal sublinha — o .brand do footer é um link também e estava vindo grifado */
+.ft small a{color:var(--tinta-2);text-decoration:underline;text-underline-offset:2px}
+.ft small a:hover{color:var(--roxo)}
+
+/* ---------- MOVIMENTO ----------
+   O "build-in" da apple, verbatim: opacity 0→1 + translateY(30px)→0.
+   900ms, cubic-bezier(.45,0,.55,1). Sem scale, sem blur, sem bounce.
+   Dispara UMA vez (unobserve) e escalona de 150ms em 150ms via --d. */
+.reveal{opacity:0;transform:translateY(30px);will-change:opacity,transform;
+        transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.reveal.in{opacity:1;transform:translateY(0);will-change:auto}
+
+@media(max-width:600px){
+  .wrap,.wrap-larg{padding:0 20px}
+  .device{padding:24px 20px}
+  .nsr-card{padding:32px 26px}
+  .calc{padding:30px 24px}
+  .plano{padding:32px 26px}
+  .plano.destaque{padding:40px 28px}
+  .tile-txt{padding:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<style>
+/* ---------- SOLO EN LAS VERSIONES EN/ES ---------- */
+/* Selector de idioma: discreto, sin bandera (bandera ≠ idioma). El clic lo graba
+   /assets/idioma.js por delegación en [data-idioma]. */
+.idiomas{display:inline-flex;align-items:center;font-size:12px;letter-spacing:0;line-height:1}
+.idiomas a{padding:6px 4px;color:var(--tinta-2);transition:color .2s}
+.idiomas a:hover{color:var(--roxo)}
+.idiomas a[aria-current="true"]{color:var(--tinta);font-weight:600}
+.idiomas .sep{color:var(--tinta-2);opacity:.5}
+.ft .idiomas{font-size:13px}
+@media(max-width:520px){
+  .nav-in{padding:0 14px}
+  .nav-acoes{gap:8px}
+  .brand .tld{display:none}
+  .nav-cta .nav-cta-txt{display:none}
+  .nav-cta{padding:6px 9px}
+}
+/* Precio sin cifra (PRECO-INTL): dos tarjetas en vez de tres. */
+.planos-2{grid-template-columns:1.12fr 1fr;max-width:900px;margin-left:auto;margin-right:auto}
+@media(max-width:940px){ .planos-2{grid-template-columns:1fr} }
+.plano .valor .palavra.chica{font-size:38px}
+</style>
+
+<!-- ═══ MEDICIÓN — GA4 (propiedad "baterponto.app"), igual que la raíz pt. Sin señales de anuncios; opt-out en /es/privacidad. ═══ -->
+<script>
+  // Opt-out de verdade: o botão em /privacidade grava esta chave. Precisa vir
+  // ANTES do gtag.js, senão a primeira medição já saiu.
+  try { if (localStorage.getItem('sem-analytics') === '1') window['ga-disable-G-11WX5VGRP7'] = true; } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-11WX5VGRP7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-11WX5VGRP7', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  document.addEventListener('click', function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest) return;
+    var a = alvo.closest('a[href*="wa.me"]');
+    if (!a) return;
+    gtag('event', 'contato_whatsapp', {
+      pagina: location.pathname,
+      cta: a.className || 'sem-classe',
+      // De ONDE veio quem clicou. Medido em 17-18/09/2026: metade das sessoes
+      // deste site vem de chatgpt.com e 5% do Google, mas o lead sai por wa.me e
+      // o clique e o lead nunca se cruzavam. So o HOSTNAME: a URL inteira do
+      // referrer pode carregar termo de busca, que e dado de quem visita.
+      origem: (function () {
+        try { return document.referrer ? new URL(document.referrer).hostname : '(direto)'; }
+        catch (e) { return '(desconhecido)'; }
+      })()
+    });
+  });
+</script>
+
+<!-- ═══ DATOS ESTRUCTURADOS (JSON-LD) ═════════════════════════════════════════
+     El FAQ se EXTRAE del acordeón de esta página: cada `name` es el texto visible.
+     Sin precio (offers) hasta que se defina el precio internacional, y sin
+     aggregateRating/review (prohibidos). ═══════════════════════════════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.baterponto.app/#organizacao",
+      "name": "baterponto",
+      "url": "https://www.baterponto.app/",
+      "logo": "https://www.baterponto.app/assets/brand-mark.png",
+      "description": "Control horario que funciona en el celular que el empleado ya tiene. Cada marcación sale con número de registro secuencial en su pantalla, en el mismo segundo, y es inmutable.",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+556293043053"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.baterponto.app/es/#site",
+      "url": "https://www.baterponto.app/es/",
+      "name": "baterponto",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://www.baterponto.app/#organizacao"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.baterponto.app/#aplicativo",
+      "name": "baterponto",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS",
+      "inLanguage": "es",
+      "url": "https://www.baterponto.app/es/",
+      "publisher": {
+        "@id": "https://www.baterponto.app/#organizacao"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.baterponto.app/es/#faq",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://www.baterponto.app/es/#site"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Hay costo de implementación o permanencia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No y no. Pagas por cada persona que marca asistencia, mes a mes, y cancelas cuando quieras. Escríbenos y te pasamos el precio en tu moneda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Y el empleado que no tiene celular?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Marca en el kiosco: una tablet en la entrada, con una dirección solo de tu empresa, que queda encendida todo el día, o el celular que la tienda ya usa para otras cosas, sin convertirlo en un tótem fijo. Llega, la pantalla reconoce su cara y la marcación sale, sin app y sin iniciar sesión. Quien no quiera usar la cara ingresa un PIN. Y la pantalla no muestra el nombre, la foto ni el banco de horas de nadie: eso es del empleado y se queda en su celular."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tengo que comprar un reloj de asistencia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El celular que el empleado ya tiene es el reloj. Sin equipos, sin instalación y sin mantenimiento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El empleado puede marcar desde su casa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo si la empresa lo permite. Con la geocerca activada, la app toma la ubicación y la marcación registra si estaba dentro del área. Si estaba fuera, el gerente lo ve."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Y si se cae internet al marcar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La marcación queda guardada en el dispositivo con la hora real en que ocurrió y se sube sola cuando vuelve la señal. La app avisa: “Sin internet — marcación guardada en el dispositivo. Se sincroniza en cuanto haya conexión.”"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La app usa reconocimiento facial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cuando la empresa lo exige, la marcación lleva selfie y prueba de vida: la app pide alinear la cara dentro del óvalo y, en el modo activo, girarla hacia un lado. Si la operación no lo exige, basta con tocar el botón."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El empleado elige si es entrada o salida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Solo marca. El sistema clasifica según su jornada y la última marcación: entrada, inicio del descanso, regreso del descanso o salida. Menos errores, menos discusiones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Y quien trabaja en más de una empresa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cambia en el selector de arriba de la pantalla y marca en el lugar correcto. Cada empresa tiene su jornada y su reporte de asistencia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El registro cumple la normativa de mi país?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada marcación genera un comprobante con número secuencial, y el registro no se puede borrar. Pero las reglas de control horario cambian de un país a otro, y no prometemos validez legal en ninguno en particular: consulta con tu asesor qué exige la normativa de tu país."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#topo">
+      <img class="brand-mark" src="/assets/brand-mark.png" width="24" height="24" alt="" />
+      <span>baterponto<span class="tld">.app</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#app">La app</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#recursos">Funciones</a>
+      <a href="#kiosk">Kiosco</a>
+      <a href="#preco">Precio</a>
+      <a href="#duvidas">Preguntas</a>
+    </nav>
+    <span class="nav-acoes">
+      <span class="idiomas" aria-label="Idioma">
+        <a href="/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt">PT</a><span class="sep" aria-hidden="true">·</span><a href="/en/" hreflang="en" lang="en" data-idioma="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="/es/" hreflang="es" lang="es" data-idioma="es" aria-current="true">ES</a>
+      </span>
+      <a class="nav-entrar" href="https://app.baterponto.app/logar?no_layout=true">Ingresar</a>
+      <!-- WhatsApp: el MISMO número de la raíz (archivo `.whatsapp`; el `guarda.yml` bloquea
+           un número distinto). El texto termina con el origen del clic: el equipo comercial
+           lo usa para enrutar y medir. -->
+      <a class="nav-cta" href="https://wa.me/556293043053?text=%C2%A1Hola%21%20Quiero%20conocer%20la%20app%20de%20control%20horario%20baterponto.%20Vine%20por%20el%20men%C3%BA%20del%20sitio." target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+        <span class="nav-cta-txt">WhatsApp</span>
+      </a>
+    </span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <img class="hero-bg" src="/assets/hero.jpg" width="1600" height="1067" fetchpriority="high" decoding="async"
+       alt="Un empleado joven registra su entrada tocando la pantalla del celular." />
+  <div class="hero-in">
+    <div class="wrap-larg">
+      <div class="hero-txt">
+        <span class="eyebrow eyebrow-esc">Control horario</span>
+        <h1 class="t-hero">Se marca en el celular. La prueba sale <em>al instante</em>.</h1>
+        <p class="lead">
+          Abres la app, confirmas tu cara y marcas. El registro aparece en pantalla con
+          un número secuencial, en el mismo segundo, y nadie lo puede borrar.
+        </p>
+        <div class="hero-acts">
+          <!-- CTA-COMECAR: trocar para https://app.baterponto.app/comecar?locale=es quando o ERP traduzir o cadastro -->
+          <a class="btn btn-branco" href="https://wa.me/556293043053?text=%C2%A1Hola%21%20Quiero%20conocer%20la%20app%20de%20control%20horario%20baterponto.%20Vine%20por%20la%20parte%20superior%20del%20sitio." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+            Empieza por WhatsApp
+          </a>
+          <a class="btn btn-claro" href="#app">Ver la app en acción</a>
+        </div>
+        <p class="hero-nota"><b></b> Marca sin internet. Se sincroniza solo cuando vuelve la conexión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESCENARIO: la app de verdad ============ -->
+<section class="palco" id="app">
+  <div class="wrap">
+    <div class="palco-grid">
+      <div class="palco-txt reveal">
+        <span class="eyebrow">Pruébalo</span>
+        <h2 class="t-sub">Esto no es un video. Es la app.</h2>
+        <p class="lead">
+          El reloj es el tuyo. La selfie usa la cámara de tu dispositivo y no sale de aquí.
+          El comprobante que se imprime es el mismo que ve el empleado.
+        </p>
+        <ul class="palco-marcas">
+          <li>
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span>Ninguna imagen sale de tu navegador.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2" stroke-linecap="round"/></svg>
+            <span>El ciclo es el real: entrada, descanso, regreso y salida.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-3.6L6 21V3Z" stroke-linejoin="round"/></svg>
+            <span>Cada marcación imprime un número de registro nuevo, en secuencia.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- device -->
+      <div class="device reveal" style="--d:.15s" aria-label="Demostración de la pantalla para marcar asistencia">
+
+        <!-- overlay de cámara: solo se abre con el clic, nada sale del navegador -->
+        <div class="cam" id="cam" role="dialog" aria-modal="true" aria-label="Confirmar identidad">
+          <video class="cam-video" id="camVideo" playsinline muted autoplay></video>
+          <div class="cam-mask"><div class="cam-oval" id="camOval"></div></div>
+          <div class="cam-ui">
+            <div>
+              <div class="cam-passo" id="camPasso">Paso 1 de 2</div>
+              <div class="cam-tit" id="camTit">Confirmar identidad</div>
+            </div>
+            <div class="cam-erro" id="camErro" hidden></div>
+            <div class="cam-fim" id="camFim">
+              <div class="cam-inst" id="camInst">Alinea tu cara dentro del óvalo</div>
+              <div class="cam-cont" id="camCont"></div>
+              <div class="cam-priv">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                La imagen no sale de tu navegador.
+              </div>
+              <button class="cam-cancel" id="camCancel" type="button">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dev-top">
+          <div class="who">Buenos días, Diego<span>Sucursal Centro · Turno mañana</span></div>
+          <span class="estado" id="estado">Esperando inicio</span>
+        </div>
+
+        <div class="relogio">
+          <div class="hora" id="relogio">--:--<span class="seg">:--</span></div>
+          <div class="data" id="data">—</div>
+        </div>
+
+        <div class="prox">
+          <div>
+            <div class="k">Próxima marcación</div>
+            <div class="v" id="proxTipo">Entrada</div>
+          </div>
+          <div>
+            <div class="k">Banco de horas</div>
+            <div class="v saldo">+2h30</div>
+          </div>
+        </div>
+
+        <label class="cfg" for="cfgSelfie">
+          <input type="checkbox" id="cfgSelfie" checked />
+          <span class="sw" aria-hidden="true"></span>
+          <span class="txt">Exigir selfie + prueba de vida
+            <small>Como lo configura la empresa. Usa la cámara de tu dispositivo.</small>
+          </span>
+        </label>
+
+        <button class="bater" id="btnBater">Marcar entrada</button>
+
+        <div class="hoje">
+          <div class="lbl">Marcaciones de hoy</div>
+          <div class="pills" id="pills"><span class="vazio">Ninguna marcación hoy.</span></div>
+        </div>
+
+        <!-- comprobante -->
+        <div class="fita-area" id="fitaArea" aria-live="polite">
+          <div class="fita-clip">
+           <div class="fita-tray">
+            <div class="fita">
+              <div class="marca">BATERPONTO.APP</div>
+              <hr />
+              <div class="tipo" id="fTipo">ENTRADA</div>
+              <div class="quando" id="fQuando">—</div>
+              <hr />
+              <div class="rows">
+                <div class="row"><span>N.º REGISTRO</span><span id="fNsr">000000</span></div>
+                <div class="row"><span>ORIGEN</span><span>APP</span></div>
+                <div class="row"><span>GEOCERCA</span><span>DENTRO</span></div>
+                <div class="row" id="fRowSelfie"><span>SELFIE</span><span id="fSelfie">—</span></div>
+                <div class="row" id="fRowLive"><span>PRUEBA DE VIDA</span><span id="fLive">—</span></div>
+              </div>
+              <div class="fita-thumbs vazio" id="fThumbs"></div>
+              <hr />
+              <div class="selo">Registro inmutable</div>
+            </div>
+           </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRANJA: el díptico — la marcación y la prueba ============ -->
+<section class="faixa" id="prova-viva">
+  <div class="wrap-larg faixa-txt reveal">
+    <span class="eyebrow">Prueba de vida</span>
+    <h2 class="t-sec">Ella levanta el celular. La app reconoce su cara.</h2>
+    <p>No es una foto que cualquiera pueda repetir: la app verifica la cara en vivo y devuelve
+       el número de registro en la misma pantalla. La prueba se va con ella.</p>
+  </div>
+  <figure class="faixa-fig reveal" style="--d:.15s">
+    <picture>
+      <source media="(max-width:820px)" srcset="/assets/faixa-mob-es.jpg" width="900" height="1620" />
+      <img src="/assets/faixa-es.jpg" width="1600" height="1067" loading="lazy" decoding="async"
+           alt="A la izquierda, la empleada levanta el celular para el reconocimiento facial. A la derecha, la pantalla de la app muestra su cara dentro del óvalo de prueba de vida y el comprobante: entrada registrada a las 09:24, registro número 000418." />
+    </picture>
+  </figure>
+</section>
+
+<!-- ============ PRUEBA / NÚMERO DE REGISTRO ============ -->
+<section class="sec sec-preta" id="prova">
+  <div class="wrap">
+    <div class="prova-grid">
+      <div class="reveal">
+        <span class="eyebrow eyebrow-esc">El comprobante</span>
+        <h2 class="t-sub">Todos salen con la prueba en la mano.</h2>
+        <p class="lead lead-esc" style="margin-top:20px">
+          Cada marcación genera al instante un número de registro secuencial (NSR) que aparece
+          en la pantalla del empleado. El registro nace inmutable: ni el empleado ni el gerente lo borran.
+        </p>
+        <ul class="prova-lista">
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prueba de vida en el momento de la marcación</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La hora real se conserva, aunque la marcación haya sido sin conexión</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Una corrección solo existe como pedido, y solo el gerente la aprueba</span></li>
+        </ul>
+      </div>
+      <div class="nsr-card reveal" style="--d:.15s">
+        <div class="k">Número de la marcación</div>
+        <div class="big">000418</div>
+        <div class="div"></div>
+        <div class="k">Lo que ve el empleado</div>
+        <p class="fala">“Marcación guardada: Entrada a las 09:24 · NSR 418.”</p>
+        <p class="pos">Una frase, un número. Eso es lo que termina la discusión a fin de mes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="sec" id="como">
+  <div class="wrap">
+    <div class="cab cab-centro reveal">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="t-sec">Tres toques, unos ocho segundos.</h2>
+      <p class="lead">La app no decide nada por su cuenta. Envía la marcación y el sistema clasifica si fue entrada, descanso o salida, según la jornada del empleado.</p>
+    </div>
+    <div class="passos">
+      <div class="passo reveal">
+        <div class="n">1</div>
+        <h3>Abres la app</h3>
+        <p>El reloj ya está corriendo y la app muestra cuál es la próxima marcación: <span class="mono">Entrada</span>, <span class="mono">Inicio del descanso</span>, <span class="mono">Salida</span>.</p>
+      </div>
+      <div class="passo reveal" style="--d:.15s">
+        <div class="n">2</div>
+        <h3>Confirmas tu cara</h3>
+        <p>“Alinea tu cara dentro del óvalo.” Cuando la empresa exige prueba de vida, llega el desafío de dos pasos: girar la cara hacia un lado.</p>
+      </div>
+      <div class="passo reveal" style="--d:.3s">
+        <div class="n">3</div>
+        <h3>Marcas</h3>
+        <p>Aparece el número de registro en pantalla. Si el GPS está fuera del área de trabajo, o no hay internet, la app lo resuelve y te avisa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNCIONES (bento) ============ -->
+<section class="sec sec-nevoa" id="recursos">
+  <div class="wrap-larg">
+    <div class="cab cab-centro reveal">
+      <span class="eyebrow">Funciones</span>
+      <h2 class="t-sec">Lo que la empresa activa cuando lo necesita.</h2>
+      <p class="lead">Oficina, obra, tienda, clínica. Cada operación decide qué exigir: nada de esto es obligatorio.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile tile-foto tile-dip reveal">
+        <img src="/assets/bento-selfie-es.jpg" width="900" height="900" loading="lazy" decoding="async"
+             alt="A la izquierda, el empleado levanta el celular. A la derecha, la pantalla de la app con su cara dentro del óvalo y el comprobante con el número de registro." />
+        <div class="tile-txt">
+          <span class="tile-eyebrow">Prueba de vida</span>
+          <h3 class="t-tile">Una selfie que no acepta la foto de una foto.</h3>
+          <p>La cara en el óvalo y, en el modo activo, un segundo cuadro girando la cara. Paso 2 de 2.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-foto reveal" style="--d:.15s">
+        <img src="/assets/bento-geofence.jpg" width="900" height="900" loading="lazy" decoding="async"
+             alt="Trabajadora con chaleco en campo, bajo el cielo azul, mirando el celular." />
+        <div class="tile-txt">
+          <span class="tile-eyebrow">Geocerca</span>
+          <h3 class="t-tile">Se marca en el trabajo, no desde el sofá.</h3>
+          <p>La marcación guarda si el empleado estaba dentro del área. Si estaba fuera, el gerente lo ve.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-foto reveal">
+        <img src="/assets/bento-offline.jpg" width="900" height="900" loading="lazy" decoding="async"
+             alt="Empleado en un sótano, sin señal, mirando tranquilo el celular." />
+        <div class="tile-txt">
+          <span class="tile-eyebrow">Cola sin conexión</span>
+          <h3 class="t-tile">Sin señal, se marca igual.</h3>
+          <p>Ascensor, sótano, obra sin cobertura: la marcación queda en el dispositivo con la hora real y se sube sola.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-foto reveal" style="--d:.15s">
+        <img src="/assets/bento-espelho.jpg" width="900" height="900" loading="lazy" decoding="async"
+             alt="Empleada revisa sus propias horas en el celular durante la pausa del café." />
+        <div class="tile-txt">
+          <span class="tile-eyebrow">Mi reporte de asistencia</span>
+          <h3 class="t-tile">Sus horas, en su mano.</h3>
+          <p>Banco de horas, retrasos, faltas y horas extra del mes, sin tener que pedírselo a RR. HH.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-flat reveal">
+        <div class="tile-txt">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" stroke-linejoin="round"/><circle cx="7.6" cy="7.6" r="1.3"/></svg></div>
+          <span class="tile-eyebrow">Centro de costo</span>
+          <h3 class="t-tile">La marcación ligada a la obra.</h3>
+          <p>Cuando la operación lo necesita, cada marcación entra asociada a un centro de costo o a una obra.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-flat reveal" style="--d:.15s">
+        <div class="tile-txt">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16" stroke-linejoin="round"/><path d="M14 21V9h3a2 2 0 0 1 2 2v10" stroke-linejoin="round"/><path d="M8 7h2M8 11h2M8 15h2" stroke-linecap="round"/></svg></div>
+          <span class="tile-eyebrow">Más de una empresa</span>
+          <h3 class="t-tile">Dos empresas, una app.</h3>
+          <p>Quien trabaja en más de un lugar cambia arriba en la pantalla y marca en la empresa correcta.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESPECTRO DE SECTORES ============ -->
+<section class="sec" id="setores">
+  <div class="wrap-larg">
+    <div class="cab cab-centro reveal">
+      <span class="eyebrow">Para cualquier empresa</span>
+      <h2 class="t-sec">Si hay gente que marca asistencia, sirve.</h2>
+      <p class="lead">La misma app en la cafetería, la clínica, la obra y la oficina. Cambia la jornada, no el sistema.</p>
+    </div>
+    <div class="espectro">
+      <figure class="setor reveal">
+        <img src="/assets/setor-cafe.jpg" width="700" height="1050" loading="lazy" decoding="async" alt="Barista joven con el celular en la mano." />
+        <span>Comercio</span>
+      </figure>
+      <figure class="setor reveal" style="--d:.15s">
+        <img src="/assets/setor-clinica.jpg" width="700" height="1050" loading="lazy" decoding="async" alt="Profesional de la salud con uniforme mirando el celular." />
+        <span>Salud</span>
+      </figure>
+      <figure class="setor reveal" style="--d:.3s">
+        <img src="/assets/setor-obra.jpg" width="700" height="1050" loading="lazy" decoding="async" alt="Trabajador con casco en la obra usando el celular." />
+        <span>Construcción</span>
+      </figure>
+      <figure class="setor reveal" style="--d:.45s">
+        <img src="/assets/setor-escritorio.jpg" width="700" height="1050" loading="lazy" decoding="async" alt="Empleado de oficina con el celular en la mano." />
+        <span>Oficina</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KIOSCO ============ -->
+<section class="sec sec-preta" id="kiosk">
+  <div class="wrap kiosk">
+    <div class="reveal">
+      <span class="eyebrow eyebrow-esc">Kiosco</span>
+      <h2 class="t-sec">¿Y quien no tiene celular?</h2>
+      <p class="lead" style="margin-top:20px">
+        Lo resuelve una tablet en la entrada, o el celular que la tienda ya tiene. El empleado
+        llega, la pantalla reconoce su cara y la marcación sale: sin app que instalar, sin
+        iniciar sesión, sin tocar nada.
+      </p>
+      <ul class="kiosk-lista">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.4"/><path d="M10 18.5h4" stroke-linecap="round"/></svg>
+          <span><b>Una dirección solo de la empresa.</b> La tablet la abre y queda encendida todo el día. Nadie inicia sesión.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10.5h.01M15 10.5h.01M8.8 15a4.5 4.5 0 0 0 6.4 0" stroke-linecap="round"/></svg>
+          <span><b>Reconoce solo.</b> El empleado llega, la pantalla lo identifica y marca. Un intervalo mínimo impide que la misma persona marque dos veces seguidas.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span><b>Sin cara, hay PIN.</b> Quien no quiera usar la cara ingresa su código. La empresa elige qué exigir.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.4"/><circle cx="9" cy="18.5" r="1"/><circle cx="12" cy="18.5" r="1"/><circle cx="15" cy="18.5" r="1"/></svg>
+          <span><b>No hace falta comprar un equipo.</b> Puede ser el celular o la tablet que la tienda ya usa: sigue sirviendo para el resto del día, y el kiosco solo se abre a la hora de marcar.</span>
+        </li>
+      </ul>
+      <p class="kiosk-nota">
+        <b>La pantalla está en la entrada, y no muestra la vida de nadie.</b>
+        El nombre, la foto, el banco de horas y las marcaciones del día <b>no aparecen</b> en el
+        kiosco. Eso es del empleado y se queda en su celular. La pantalla pública solo
+        confirma que la marcación salió.
+      </p>
+    </div>
+
+    <figure class="kiosk-foto reveal" style="--d:.15s">
+      <img src="/assets/kiosk.jpg" width="1024" height="1536" loading="lazy" decoding="async"
+           alt="Un empleado llega a la entrada y la tablet en el soporte de pared reconoce su cara." />
+    </figure>
+  </div>
+</section>
+
+<!-- ============ MI REPORTE DE ASISTENCIA ============ -->
+<section class="sec sec-nevoa" id="espelho">
+  <div class="wrap esp">
+    <div class="reveal">
+      <span class="eyebrow">Mi reporte de asistencia</span>
+      <h2 class="t-sub">Se acabó el “¿me mandas mis horas?”</h2>
+      <p class="lead" style="margin-top:20px">
+        El empleado abre su reporte y ve el mes entero: lo trabajado, lo previsto, retrasos,
+        faltas, horas extra y el banco de horas. Día por día, con las marcaciones de cada día.
+      </p>
+      <p class="lead" style="margin-top:16px">
+        ¿Le falta una marcación? Abre <strong style="color:var(--tinta);font-weight:600">Solicitar corrección</strong>
+        y el pedido le llega al gerente para que lo apruebe.
+      </p>
+    </div>
+
+    <div class="esp-card reveal" style="--d:.15s">
+      <div class="esp-top">
+        <span class="k">Banco de horas del período</span>
+        <span class="v">+2h30</span>
+      </div>
+      <div class="esp-row"><span class="esp-dia">lun, 06</span><span class="esp-st st-ok">Completo</span><span class="esp-h"><b>8h12</b> / 8h00</span></div>
+      <div class="esp-row"><span class="esp-dia">mar, 07</span><span class="esp-st st-ok">Completo</span><span class="esp-h"><b>8h00</b> / 8h00</span></div>
+      <div class="esp-row"><span class="esp-dia">mié, 08</span><span class="esp-st st-inc">Incompleto</span><span class="esp-h"><b>6h45</b> / 8h00</span></div>
+      <div class="esp-row"><span class="esp-dia">jue, 09</span><span class="esp-st st-ok">Completo</span><span class="esp-h"><b>9h03</b> / 8h00</span></div>
+      <div class="esp-row"><span class="esp-dia">vie, 10</span><span class="esp-st st-fer">Día libre</span><span class="esp-h">—</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTA HONESTA ============ -->
+<section class="sec" id="correcao">
+  <div class="wrap">
+    <div class="nota reveal">
+      <h3>Nadie borra una marcación. Ni nosotros.</h3>
+      <p>
+        Una marcación equivocada no desaparece. Se convierte en un pedido de corrección que el gerente
+        revisa y aprueba, y el historial guarda el antes y el después. Así el registro tiene valor
+        cuando alguien necesita probar algo.
+      </p>
+      <p class="cit">¿Marcaste mal u olvidaste una marcación? No se puede borrar desde la app.<br />El ajuste pasa por RR. HH. o por tu gerente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRECIO ============ -->
+<section class="sec sec-nevoa" id="preco">
+  <div class="wrap">
+<!-- PRECO-INTL: inicio. Precio fuera de Brasil = decisión del Rodrigo (cobro en USD/EUR).
+     Hasta que se defina: modelo por persona al mes, sin contrato, y "pídenos el precio en
+     tu moneda" por WhatsApp. ⛔ Sin cifra, sin "2 personas gratis", sin "gratis para siempre".
+     Para poner el precio: cambiar solo lo que está entre este comentario y el de cierre. -->
+    <div class="cab cab-centro reveal">
+      <span class="eyebrow">Precio</span>
+      <h2 class="t-sec">Pagas por persona. Nada más.</h2>
+      <p class="lead">Un precio por cada persona que marca asistencia, al mes. Sin rangos que te empujan al plan de arriba, sin costo de implementación y sin permanencia.</p>
+    </div>
+
+    <div class="planos planos-2">
+      <div class="plano destaque reveal">
+        <span class="plano-badge">Todo incluido</span>
+        <div class="nome">Empresa</div>
+        <div class="valor">
+          <span class="palavra chica">Por persona</span>
+          <span class="u">al mes</span>
+        </div>
+        <p class="desc">El mismo precio para todo el equipo. Pagas solo por quien marca asistencia, mes a mes. Pídenos el precio en tu moneda.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Selfie y prueba de vida incluidas</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Geocerca, cola sin conexión y centros de costo</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reporte de asistencia y correcciones</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cancela cuando quieras, sin penalización</span></li>
+        </ul>
+        <a class="btn btn-roxo" href="https://wa.me/556293043053?text=%C2%A1Hola%21%20Quiero%20conocer%20la%20app%20de%20control%20horario%20baterponto.%20Vine%20por%20la%20secci%C3%B3n%20de%20precios." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+          Pedir el precio por WhatsApp
+        </a>
+      </div>
+
+      <div class="plano reveal" style="--d:.15s">
+        <div class="nome">Escala</div>
+        <div class="valor"><span class="palavra">100+</span><span class="u">personas</span></div>
+        <p class="desc">Varias sucursales, centros de costo y atención directa.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Precio por volumen</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Varias sucursales y centros de costo</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Atención directa con nosotros</span></li>
+        </ul>
+        <a class="btn btn-linha" href="https://wa.me/556293043053?text=%C2%A1Hola%21%20Tenemos%20m%C3%A1s%20de%20100%20empleados%20y%20queremos%20conocer%20baterponto." target="_blank" rel="noopener">Pedir una propuesta</a>
+      </div>
+    </div>
+
+    <div class="naos">
+      <div class="nao reveal">
+        <h4>Sin rangos</h4>
+        <p>En el modelo por rangos, sumar a la persona número 11 te pasa al plan de 25, y pagas por 14 que no existen. Aquí pagas por las personas que de verdad marcan asistencia.</p>
+      </div>
+      <div class="nao reveal" style="--d:.15s">
+        <h4>Sin implementación</h4>
+        <p>No hay reloj que comprar, obra que hacer ni costo de instalación. El celular que el empleado ya tiene en el bolsillo es el reloj.</p>
+      </div>
+      <div class="nao reveal" style="--d:.3s">
+        <h4>Sin permanencia</h4>
+        <p>Mes a mes, sin plazo mínimo y sin penalización por cancelar. El producto tiene que retenerte, no el contrato.</p>
+      </div>
+    </div>
+<!-- PRECO-INTL: fin -->
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="sec" id="duvidas">
+  <div class="wrap">
+    <div class="cab cab-centro reveal">
+      <span class="eyebrow">Preguntas</span>
+      <h2 class="t-sec">Siempre nos preguntan esto.</h2>
+    </div>
+    <div class="faq">
+      <div class="qa reveal">
+        <button aria-expanded="false">¿Hay costo de implementación o permanencia? <span class="ic">+</span></button>
+        <div class="ans"><div><p>No y no. Pagas por cada persona que marca asistencia, mes a mes, y cancelas cuando quieras. Escríbenos y te pasamos el precio en tu moneda.</p></div></div>
+      </div>
+      <div class="qa reveal">
+        <button aria-expanded="false">¿Y el empleado que no tiene celular? <span class="ic">+</span></button>
+        <div class="ans"><div><p>Marca en el kiosco: una tablet en la entrada, con una dirección solo de tu empresa, que queda encendida todo el día, o el celular que la tienda ya usa para otras cosas, sin convertirlo en un tótem fijo. Llega, la pantalla reconoce su cara y la marcación sale, sin app y sin iniciar sesión. Quien no quiera usar la cara ingresa un PIN. Y la pantalla no muestra el nombre, la foto ni el banco de horas de nadie: eso es del empleado y se queda en su celular.</p></div></div>
+      </div>
+      <div class="qa reveal">
+        <button aria-expanded="false">¿Tengo que comprar un reloj de asistencia? <span class="ic">+</span></button>
+        <div class="ans"><div><p>No. El celular que el empleado ya tiene es el reloj. Sin equipos, sin instalación y sin mantenimiento.</p></div></div>
+      </div>
+      <div class="qa reveal">
+        <button aria-expanded="false">¿El empleado puede marcar desde su casa? <span class="ic">+</span></button>
+        <div class="ans"><div><p>Solo si la empresa lo permite. Con la geocerca activada, la app toma la ubicación y la marcación registra si estaba dentro del área. Si estaba fuera, el gerente lo ve.</p></div></div>
+      </div>
+      <div class="qa reveal">
+        <button aria-expanded="false">¿Y si se cae internet al marcar? <span class="ic">+</span></button>
+        <div class="ans"><div><p>La marcación queda guardada en el dispositivo con la hora real en que ocurrió y se sube sola cuando vuelve la señal. La app avisa: “Sin internet — marcación guardada en el dispositivo. Se sincroniza en cuanto haya conexión.”</p></div></div>
+      </div>
+      <div class="qa reveal">
+        <button aria-expanded="false">¿La app usa reconocimiento facial? <span class="ic">+</span></button>
+        <div class="ans"><div><p>Cuando la empresa lo exige, la marcación lleva selfie y prueba de vida: la app pide alinear la cara dentro del óvalo y, en el modo activo, girarla hacia un lado. Si la operación no lo exige, basta con tocar el botón.</p></div></div>
+      </div>
+      <div class="qa reveal">
+        <button aria-expanded="false">¿El empleado elige si es entrada o salida? <span class="ic">+</span></button>
+        <div class="ans"><div><p>No. Solo marca. El sistema clasifica según su jornada y la última marcación: entrada, inicio del descanso, regreso del descanso o salida. Menos errores, menos discusiones.</p></div></div>
+      </div>
+      <div class="qa reveal">
+        <button aria-expanded="false">¿Y quien trabaja en más de una empresa? <span class="ic">+</span></button>
+        <div class="ans"><div><p>Cambia en el selector de arriba de la pantalla y marca en el lugar correcto. Cada empresa tiene su jornada y su reporte de asistencia.</p></div></div>
+      </div>
+      <div class="qa reveal">
+        <button aria-expanded="false">¿El registro cumple la normativa de mi país? <span class="ic">+</span></button>
+        <div class="ans"><div><p>Cada marcación genera un comprobante con número secuencial, y el registro no se puede borrar. Pero las reglas de control horario cambian de un país a otro, y no prometemos validez legal en ninguno en particular: consulta con tu asesor qué exige la normativa de tu país.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta" id="falar">
+  <div class="wrap reveal">
+    <span class="eyebrow eyebrow-esc">Empezar</span>
+    <h2 class="t-sec">Tu equipo marca asistencia mañana <em>temprano</em>.</h2>
+    <p>Cuéntanos cómo trabaja tu empresa: te mostramos la app en acción y te pasamos el precio en tu moneda.</p>
+    <div class="cta-acts">
+      <!-- CTA-COMECAR: trocar para https://app.baterponto.app/comecar?locale=es quando o ERP traduzir o cadastro -->
+      <a class="btn btn-branco" href="https://wa.me/556293043053?text=%C2%A1Hola%21%20Quiero%20conocer%20la%20app%20de%20control%20horario%20baterponto.%20Vine%20por%20el%20final%20de%20la%20p%C3%A1gina." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+        Empieza por WhatsApp
+      </a>
+      <a class="btn btn-claro" href="#app">Ver la app de nuevo</a>
+    </div>
+    <p class="cta-lojas">La app del empleado:
+      <a href="https://play.google.com/store/apps/details?id=br.com.corpflix.ponto&amp;hl=es" target="_blank" rel="noopener">Android en Google Play</a> ·
+      <a href="https://apps.apple.com/app/id6795568588" target="_blank" rel="noopener">iPhone en la App Store</a>
+    </p>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <a class="brand" href="#topo">
+      <img class="brand-mark" src="/assets/brand-mark.png" width="24" height="24" alt="" />
+      <span>baterponto<span class="tld">.app</span></span>
+    </a>
+    <small>© 2026 baterponto · control horario para empresas · <a href="https://app.baterponto.app/logar?no_layout=true">Ingresar</a> · <a href="https://play.google.com/store/apps/details?id=br.com.corpflix.ponto&amp;hl=es">Google Play</a> · <a href="https://apps.apple.com/app/id6795568588">App Store</a> · <a href="/es/sobre">Acerca de</a> · <a href="/es/privacidad">Privacidad</a></small>
+    <span class="idiomas" aria-label="Idioma">
+      <a href="/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt">PT</a><span class="sep" aria-hidden="true">·</span><a href="/en/" hreflang="en" lang="en" data-idioma="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="/es/" hreflang="es" lang="es" data-idioma="es" aria-current="true">ES</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- reloj en vivo ---- */
+  const p2 = (n) => String(n).padStart(2, '0');
+  // Fecha en español por el propio navegador: "sáb, 26 dic 2026"
+  const fmtData = (d) => {
+    try {
+      return d.toLocaleDateString('es', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })
+              .replace(/\./g, '').replace(/ de /g, ' ');
+    } catch (_) { return d.toDateString(); }
+  };
+  function tick() {
+    const d = new Date();
+    $('relogio').innerHTML = `${p2(d.getHours())}:${p2(d.getMinutes())}<span class="seg">:${p2(d.getSeconds())}</span>`;
+    $('data').textContent = fmtData(d);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- ciclo real de marcaciones: el backend clasifica, aquí solo lo reflejamos.
+     Nombres iguales a los de la app (app_es.arb: modTipo* / modBater*). ---- */
+  const CICLO = [
+    { tipo:'Entrada',              btn:'Marcar entrada',       estado:'Trabajando' },
+    { tipo:'Inicio del descanso',  btn:'Iniciar descanso',     estado:'En descanso' },
+    { tipo:'Regreso del descanso', btn:'Volver del descanso',  estado:'Trabajando' },
+    { tipo:'Salida',               btn:'Marcar salida',        estado:'Jornada terminada' },
+  ];
+  let i = 0, nsr = 417;
+  const btn = $('btnBater'), pills = $('pills'), fita = $('fitaArea');
+
+  /* ================= CÁMARA / PRUEBA DE VIDA =================
+     Todo local: getUserMedia → <canvas>. Ningún byte sale de aquí. */
+  const cam = $('cam');
+  let stream = null, cancelado = false;
+
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function pararCamera() {
+    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+    $('camVideo').srcObject = null;
+    cam.classList.remove('on', 'capturou', 'erro');
+  }
+
+  function mostrarErro(titulo, texto) {
+    cam.classList.add('erro');
+    $('camFim').hidden = true;
+    const box = $('camErro');
+    box.hidden = false;
+    box.innerHTML = `<b></b><p></p><button class="cam-cancel" type="button">Seguir sin selfie</button>`;
+    box.querySelector('b').textContent = titulo;
+    box.querySelector('p').textContent = texto;
+    return new Promise((resolve) => {
+      box.querySelector('button').addEventListener('click', () => {
+        box.hidden = true; $('camFim').hidden = false;
+        pararCamera(); resolve();
+      }, { once: true });
+    });
+  }
+
+  function capturarFrame() {
+    const v = $('camVideo');
+    const c = document.createElement('canvas');
+    const lado = Math.min(v.videoWidth, v.videoHeight) || 240;
+    c.width = 150; c.height = 190;
+    const ctx = c.getContext('2d');
+    const sx = (v.videoWidth - lado) / 2, sy = (v.videoHeight - lado * 1.2) / 2;
+    ctx.drawImage(v, Math.max(0, sx), Math.max(0, sy), lado, Math.min(lado * 1.2, v.videoHeight), 0, 0, 150, 190);
+    return c.toDataURL('image/jpeg', 0.7);
+  }
+
+  async function esperaCancelavel(ms) {
+    const passo = 80;
+    for (let t = 0; t < ms; t += passo) {
+      if (cancelado) return;
+      await espera(passo);
+    }
+  }
+
+  async function contagem(seg) {
+    const el = $('camCont');
+    if (reduz) { el.textContent = ''; await espera(400); return; }
+    for (let n = seg; n > 0 && !cancelado; n--) { el.textContent = n; await esperaCancelavel(1000); }
+    el.textContent = '';
+  }
+
+  async function fluxoSelfie() {
+    cancelado = false;
+    const frames = [];
+
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+      cam.classList.add('on');
+      await mostrarErro('Cámara no disponible', 'Este navegador no ofrece la cámara aquí. La demostración sigue sin la selfie.');
+      return { ok: false, frames };
+    }
+
+    cam.classList.add('on');
+    $('camErro').hidden = true; $('camFim').hidden = false;
+    $('camPasso').textContent = 'Paso 1 de 2';
+    $('camInst').textContent = 'Pidiendo acceso a la cámara…';
+    $('camCont').textContent = '';
+
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    } catch (e) {
+      const negou = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+      const semCam = e && (e.name === 'NotFoundError' || e.name === 'OverconstrainedError');
+      await mostrarErro(
+        negou ? 'Permiso denegado' : semCam ? 'No se encontró ninguna cámara' : 'No se pudo abrir la cámara',
+        negou ? 'No pasa nada: en la app real la empresa decide si la selfie es obligatoria. La demostración sigue sin ella.'
+              : 'La demostración sigue sin la selfie.'
+      );
+      return { ok: false, frames };
+    }
+
+    const v = $('camVideo');
+    v.srcObject = stream;
+    try { await v.play(); } catch (_) {}
+    if (cancelado) { pararCamera(); return { ok: false, frames }; }
+
+    // paso 1 — de frente
+    $('camInst').textContent = 'Alinea tu cara dentro del óvalo';
+    await contagem(3);
+    if (cancelado) { pararCamera(); return { ok: false, frames }; }
+    frames.push(capturarFrame());
+    cam.classList.add('capturou');
+    await espera(reduz ? 0 : 320);
+    cam.classList.remove('capturou');
+
+    // paso 2 — desafío de prueba de vida (en la app real el lado viene del backend)
+    const lado = Math.random() < 0.5 ? 'izquierda' : 'derecha';
+    $('camPasso').textContent = 'Paso 2 de 2';
+    $('camInst').textContent = `Ahora gira la cara hacia la ${lado}`;
+    await contagem(3);
+    if (cancelado) { pararCamera(); return { ok: false, frames }; }
+    frames.push(capturarFrame());
+    cam.classList.add('capturou');
+    await espera(reduz ? 0 : 380);
+
+    pararCamera();
+    return { ok: true, frames };
+  }
+
+  $('camCancel').addEventListener('click', () => { cancelado = true; pararCamera(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cam.classList.contains('on')) { cancelado = true; pararCamera(); }
+  });
+
+  /* ================= MARCACIÓN ================= */
+  async function bater() {
+    if (i >= CICLO.length) return;
+
+    btn.disabled = true;
+
+    const exigida = $('cfgSelfie').checked;
+    let selfie = { ok: false, frames: [] };
+    if (exigida) {
+      btn.textContent = 'Confirmando identidad…';
+      selfie = await fluxoSelfie();
+      if (cancelado) { btn.disabled = false; btn.textContent = CICLO[i].btn; return; }
+    }
+
+    const at = CICLO[i];
+    const agora = new Date();
+    const hora = `${p2(agora.getHours())}:${p2(agora.getMinutes())}`;
+
+    btn.textContent = 'Registrando…';
+
+    setTimeout(() => {
+      $('fSelfie').textContent = selfie.ok ? 'OK' : exigida ? 'NO CAPTURADA' : 'NO EXIGIDA';
+      $('fLive').textContent = selfie.ok ? 'ACTIVA' : exigida ? 'FALLÓ' : '—';
+      const thumbs = $('fThumbs');
+      thumbs.innerHTML = '';
+      if (selfie.frames.length) {
+        thumbs.classList.remove('vazio');
+        selfie.frames.forEach((src, n) => {
+          const img = document.createElement('img');
+          img.src = src; img.alt = `Cuadro ${n + 1} de la prueba de vida`;
+          thumbs.appendChild(img);
+        });
+      } else thumbs.classList.add('vazio');
+
+      nsr += 1;
+
+      if (i === 0) pills.innerHTML = '';
+      const pill = document.createElement('span');
+      pill.className = 'pill';
+      pill.textContent = `${at.tipo} · ${hora}`;
+      pills.prepend(pill);
+
+      $('fTipo').textContent = at.tipo.toUpperCase();
+      $('fQuando').textContent = `${fmtData(agora)} · ${hora}:${p2(agora.getSeconds())}`;
+      $('fNsr').textContent = String(nsr).padStart(6, '0');
+      fita.classList.add('aberta');
+
+      $('estado').textContent = at.estado;
+      i++;
+
+      if (i < CICLO.length) {
+        $('proxTipo').textContent = CICLO[i].tipo;
+        let s = 3;
+        btn.textContent = `Espera ${s} s`;
+        const t = setInterval(() => {
+          s--;
+          if (s <= 0) {
+            clearInterval(t);
+            btn.disabled = false;
+            btn.textContent = CICLO[i].btn;
+          } else btn.textContent = `Espera ${s} s`;
+        }, 1000);
+      } else {
+        $('proxTipo').textContent = '—';
+        btn.textContent = 'Jornada terminada';
+      }
+    }, reduz ? 0 : 620);
+  }
+  btn.addEventListener('click', bater);
+
+  /* ---- calculadora de precio: NO existe en en/es (sin precio internacional todavía).
+     Guarda con `if` para que el día que vuelva el bloque no estalle con null. ---- */
+  const range = $('cRange');
+  if (range && $('cPessoas') && $('cTotal') && $('cNota')) {
+    // PRECO-INTL: reponer el cálculo aquí cuando haya precio en la moneda local.
+  }
+
+  /* ---- FAQ ---- */
+  document.querySelectorAll('.qa button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const qa = b.parentElement;
+      const on = qa.classList.toggle('on');
+      b.setAttribute('aria-expanded', on);
+    });
+  });
+
+  /* ---- reveal: sube 30px y aparece ---- */
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>

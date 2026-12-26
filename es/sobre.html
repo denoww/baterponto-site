@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acerca de baterponto: qué es y quién lo hace</title>
+<meta name="description" content="baterponto es una app de control horario que funciona en el celular del empleado, con selfie, prueba de vida y comprobante numerado. Un producto de corpfy." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://www.baterponto.app/es/sobre" />
+<link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/sobre" />
+<link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/about" />
+<link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/sobre" />
+<link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/about" />
+<script src="/assets/idioma.js"></script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="baterponto" />
+<meta property="og:title" content="Acerca de baterponto: qué es y quién lo hace" />
+<meta property="og:description" content="baterponto es una app de control horario que funciona en el celular del empleado, con selfie, prueba de vida y comprobante numerado. Un producto de corpfy." />
+<meta property="og:url" content="https://www.baterponto.app/es/sobre" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Acerca de baterponto: qué es y quién lo hace" />
+<meta name="twitter:description" content="baterponto es una app de control horario que funciona en el celular del empleado, con selfie, prueba de vida y comprobante numerado. Un producto de corpfy." />
+<meta name="twitter:image" content="https://www.baterponto.app/assets/og.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  /* mismo sistema visual del index */
+  :root{
+    --branco:#fff; --nevoa:#f5f5f7;
+    --tinta:#1d1d1f; --tinta-2:#6e6e73;
+    --roxo:#7C3AED; --roxo-esc:#6D28D9;
+    --linha:rgba(0,0,0,.12); --max:760px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--branco);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;
+    font-size:17px;line-height:1.4705882353;letter-spacing:-.022em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  a{color:var(--roxo-esc);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:2px}
+  :focus-visible{outline:3px solid var(--roxo);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  header.nav{
+    position:sticky;top:0;z-index:50;height:52px;
+    border-bottom:1px solid rgba(0,0,0,.08);
+    background:rgba(255,255,255,.72);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em;color:var(--tinta)}
+  .brand:hover{text-decoration:none}
+  .brand img{width:24px;height:24px;border-radius:6px;display:block}
+  .brand .tld{color:var(--roxo)}
+
+  main{padding:72px 0 96px}
+  /* eyebrow grande e semibold, como nas feature pages */
+  .eyebrow{display:block;font-size:21px;font-weight:600;letter-spacing:.011em;line-height:1.19;color:var(--roxo)}
+  h1{font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.005em;line-height:1.0714;margin-top:8px}
+  .atualizado{margin-top:16px;font-size:14px;color:var(--tinta-2);letter-spacing:-.016em}
+  .intro{margin-top:28px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--tinta-2)}
+  h2{font-size:28px;font-weight:600;letter-spacing:.007em;line-height:1.1428;
+     margin:52px 0 0;padding-top:32px;border-top:1px solid var(--linha)}
+  h3{font-size:19px;font-weight:600;letter-spacing:.012em;margin-top:26px}
+  p{margin-top:14px;color:var(--tinta)}
+  p.sub{color:var(--tinta-2);font-size:15px}
+  ul{margin:16px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+  li{padding-left:22px;position:relative;color:var(--tinta)}
+  li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--roxo)}
+  li b{font-weight:600}
+  /* card sem sombra: separa por contraste, como na apple */
+  .card{background:var(--nevoa);border-radius:18px;padding:26px 28px;margin-top:18px}
+  .mono{font-family:'Azeret Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+  /* Seletor PT · EN · ES — discreto, sem bandeira (bandeira é país, não idioma). */
+  .idiomas{display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:0;color:var(--tinta-2)}
+  .idiomas a{color:var(--tinta-2);padding:4px 1px}
+  .idiomas a:hover{color:var(--roxo);text-decoration:none}
+  .idiomas a[aria-current]{color:var(--tinta);font-weight:600}
+  .nav-in .idiomas{margin-left:auto}
+  footer{border-top:1px solid var(--linha);background:var(--nevoa);padding:40px 0;margin-top:80px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--tinta-2);font-size:13px}
+  @media(max-width:600px){ .wrap,.nav-in{padding:0 20px} main{padding:52px 0 72px} }
+  .btn-optout{font:inherit;font-size:15px;font-weight:600;color:var(--branco);background:var(--roxo-esc);
+    border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+  .btn-optout:hover{background:var(--roxo)}
+  .btn-optout[disabled]{background:var(--tinta-2);cursor:default}
+  .q{border-top:1px solid var(--linha);padding:28px 0}
+  .q h2{font-size:21px;line-height:1.19;letter-spacing:.011em;margin:0 0 10px}
+  .q p{color:var(--tinta-2)}
+  .fecho{margin-top:40px;padding:24px;background:var(--nevoa);border-radius:18px}
+
+  /* selector de idioma (solo en/es): discreto, sin bandera */
+  .idiomas{display:inline-flex;align-items:center;font-size:12px;letter-spacing:0;line-height:1}
+  .nav-in .idiomas{margin-left:auto}
+  .idiomas a{padding:6px 4px;color:var(--tinta-2)}
+  .idiomas a:hover{color:var(--roxo);text-decoration:none}
+  .idiomas a[aria-current="true"]{color:var(--tinta);font-weight:600}
+  .idiomas .sep{color:var(--tinta-2);opacity:.5}
+  footer .idiomas{font-size:13px}
+</style>
+
+<!-- Medición — la misma etiqueta de la home. -->
+<script>
+  try { if (localStorage.getItem('sem-analytics') === '1') window['ga-disable-G-11WX5VGRP7'] = true; } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-11WX5VGRP7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-11WX5VGRP7', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  document.addEventListener('click', function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest) return;
+    var a = alvo.closest('a[href*="wa.me"]');
+    if (!a) return;
+    gtag('event', 'contato_whatsapp', { pagina: location.pathname, cta: a.className || 'sem-classe' });
+  });
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/es/"><img src="/assets/brand-mark.png" width="28" height="28" alt="" /><span>baterponto<span class="tld">.app</span></span></a>
+    <span class="idiomas" aria-label="Idioma"><a href="/sobre" hreflang="pt-BR" lang="pt-BR" data-idioma="pt">PT</a><span class="sep" aria-hidden="true">·</span><a href="/en/about" hreflang="en" lang="en" data-idioma="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="/es/sobre" hreflang="es" lang="es" data-idioma="es" aria-current="true">ES</a></span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">Acerca de</span>
+    <h1>Acerca de baterponto</h1>
+    <p class="atualizado">Actualizado el 26 de diciembre de 2026</p>
+
+    <p class="intro">
+      baterponto es una aplicación de control horario que funciona en el celular que el empleado ya tiene. Cada marcación sale con un número de registro en su pantalla, en el mismo segundo, y nadie la borra después.
+    </p>
+
+      <div class="q">
+        <h2>¿Qué es baterponto?</h2>
+        <p>Es una app de control horario para empresas, para Android y iPhone. El empleado abre la app en su propio celular y marca su entrada, sus descansos y su salida. La empresa sigue las marcaciones y el reporte de asistencia del mes, sin comprar un reloj de asistencia.</p>
+      </div>
+      <div class="q">
+        <h2>¿Cómo funciona el registro?</h2>
+        <p>Cada marcación recibe un número de registro secuencial, que aparece en la pantalla del empleado al instante. La marcación no se puede borrar. Una corrección existe como pedido del empleado, aprobado por el gerente, con el historial del antes y el después. Cuando la empresa lo exige, la app pide una selfie con prueba de vida de dos pasos. La imagen de la selfie se trata como se describe en la <a href="/es/privacidad">política de privacidad</a>.</p>
+      </div>
+      <div class="q">
+        <h2>¿Cuánto cuesta?</h2>
+        <p>Se paga por cada persona que marca asistencia, al mes, sin rangos de precio, sin costo de implementación y sin permanencia. <a href="https://wa.me/556293043053?text=%C2%A1Hola%21%20Quiero%20conocer%20la%20app%20de%20control%20horario%20baterponto.%20Vine%20por%20la%20secci%C3%B3n%20de%20precios." target="_blank" rel="noopener">Pídenos el precio en tu moneda</a> por WhatsApp.</p>
+      </div>
+      <div class="q">
+        <h2>¿Quién hace baterponto?</h2>
+        <p>baterponto es un producto de <a href="https://corpfy.com" rel="noopener">corpfy</a>. corpfy mantiene la aplicación y este sitio, y es quien responde por el producto. En los datos de los empleados, la empresa que usa la app es la responsable y baterponto actúa como encargado del tratamiento, como explica la <a href="/es/privacidad">política de privacidad</a>.</p>
+      </div>
+      <div class="q">
+        <h2>¿Dónde descargo la app?</h2>
+        <p>La app aparece como baterponto en <a href="https://play.google.com/store/apps/details?id=br.com.corpflix.ponto&amp;hl=es" target="_blank" rel="noopener">Google Play</a> y en la <a href="https://apps.apple.com/app/id6795568588" target="_blank" rel="noopener">App Store</a>.</p>
+      </div>
+      <div class="q">
+        <h2>¿Qué no hace baterponto todavía?</h2>
+        <p>No hay integración lista con sistemas de nómina. No prometemos que el registro cumpla la normativa de control horario de un país en particular: consulta con tu asesor qué exige la tuya. Tampoco publicamos número de clientes ni certificaciones, porque el producto es nuevo y no tenemos ninguna que afirmar.</p>
+      </div>
+
+    <div class="fecho">
+      <p>
+        ¿Quieres verlo en la práctica? <a href="/es/#app">Mira la app funcionando</a> o <a href="https://wa.me/556293043053?text=%C2%A1Hola%21%20Quiero%20conocer%20la%20app%20de%20control%20horario%20baterponto.%20Vine%20por%20la%20p%C3%A1gina%20Acerca%20de." target="_blank" rel="noopener">escríbenos por WhatsApp</a>.
+      </p>
+      <p class="sub">Ver también: <a href="/es/">Inicio</a> · <a href="/es/privacidad">Privacidad</a>.</p>
+    </div>
+  </div>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 baterponto · control horario para empresas</span>
+    <span class="idiomas" aria-label="Idioma"><a href="/sobre" hreflang="pt-BR" lang="pt-BR" data-idioma="pt">PT</a><span class="sep" aria-hidden="true">·</span><a href="/en/about" hreflang="en" lang="en" data-idioma="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="/es/sobre" hreflang="es" lang="es" data-idioma="es" aria-current="true">ES</a></span>
+    <a href="/es/">← Volver al sitio</a>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.baterponto.app/es/sobre#pagina",
+      "url": "https://www.baterponto.app/es/sobre",
+      "name": "Acerca de baterponto: qué es y quién lo hace",
+      "inLanguage": "es",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "isPartOf": { "@id": "https://www.baterponto.app/es/#site" },
+      "publisher": { "@id": "https://www.baterponto.app/#organizacao" },
+      "about": { "@id": "https://www.baterponto.app/#aplicativo" },
+      "mainEntity": { "@id": "https://www.baterponto.app/#organizacao" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.baterponto.app/#organizacao",
+      "name": "baterponto",
+      "url": "https://www.baterponto.app/",
+      "logo": "https://www.baterponto.app/assets/brand-mark.png",
+      "description": "Control horario que funciona en el celular que el empleado ya tiene. Cada marcación sale con número de registro secuencial en su pantalla, en el mismo segundo, y es inmutable.",
+      "parentOrganization": { "@type": "Organization", "name": "corpfy", "url": "https://corpfy.com" },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=br.com.corpflix.ponto",
+        "https://apps.apple.com/app/id6795568588"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.baterponto.app/#aplicativo",
+      "name": "baterponto",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS",
+      "inLanguage": "es",
+      "url": "https://www.baterponto.app/es/",
+      "publisher": { "@id": "https://www.baterponto.app/#organizacao" }
+    }
+  ]
+}
+</script>
+</body>
+</html>

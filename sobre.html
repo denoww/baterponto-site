@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Versões em outros idiomas. Os <link hreflang> vêm ANTES do idioma.js: ele os lê
+     para saber para onde mandar quem tem o aparelho em inglês/espanhol, e precisa
+     redirecionar antes de pintar (por isso síncrono e antes de qualquer CSS). -->
+<link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/sobre" />
+<link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/about" />
+<link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/sobre" />
+<link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/about" />
+<script src="/assets/idioma.js"></script>
 <title>Sobre o baterponto: o que é e quem faz</title>
 <meta name="description" content="O baterponto é um app de ponto eletrônico que roda no celular do funcionário, com selfie, prova de vida e NSR. Um produto corpfy. Não confunda com outros apps." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -13,6 +21,8 @@
 <meta property="og:description" content="O baterponto é um app de ponto eletrônico que roda no celular do funcionário, com selfie, prova de vida e NSR. Um produto corpfy. Não confunda com outros apps." />
 <meta property="og:url" content="https://www.baterponto.app/sobre" />
 <meta property="og:locale" content="pt_BR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
 <meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Sobre o baterponto: o que é e quem faz" />
@@ -76,6 +86,12 @@
   /* card sem sombra: separa por contraste, como na apple */
   .card{background:var(--nevoa);border-radius:18px;padding:26px 28px;margin-top:18px}
   .mono{font-family:'Azeret Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+  /* Seletor PT · EN · ES — discreto, sem bandeira (bandeira é país, não idioma). */
+  .idiomas{display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:0;color:var(--tinta-2)}
+  .idiomas a{color:var(--tinta-2);padding:4px 1px}
+  .idiomas a:hover{color:var(--roxo);text-decoration:none}
+  .idiomas a[aria-current]{color:var(--tinta);font-weight:600}
+  .nav-in .idiomas{margin-left:auto}
   footer{border-top:1px solid var(--linha);background:var(--nevoa);padding:40px 0;margin-top:80px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--tinta-2);font-size:13px}
   @media(max-width:600px){ .wrap,.nav-in{padding:0 20px} main{padding:52px 0 72px} }
@@ -120,6 +136,7 @@
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="/"><img src="/assets/brand-mark.png" width="28" height="28" alt="" /><span>baterponto<span class="tld">.app</span></span></a>
+    <nav class="idiomas" aria-label="Idioma"><a href="/sobre" data-idioma="pt" hreflang="pt-BR" aria-current="true">PT</a><span aria-hidden="true">·</span><a href="/en/about" data-idioma="en" hreflang="en" lang="en">EN</a><span aria-hidden="true">·</span><a href="/es/sobre" data-idioma="es" hreflang="es" lang="es">ES</a></nav>
   </div>
 </header>
 
@@ -175,6 +192,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 baterponto · ponto eletrônico para empresas</span>
+    <nav class="idiomas" aria-label="Idioma"><a href="/sobre" data-idioma="pt" hreflang="pt-BR" aria-current="true">PT</a><span aria-hidden="true">·</span><a href="/en/about" data-idioma="en" hreflang="en" lang="en">EN</a><span aria-hidden="true">·</span><a href="/es/sobre" data-idioma="es" hreflang="es" lang="es">ES</a></nav>
     <a href="/">← Voltar ao site</a>
   </div>
 </footer>

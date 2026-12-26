@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://www.baterponto.app/en/privacy" />
+<link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/privacidade" />
+<link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/privacy" />
+<link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/privacidad" />
+<link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/privacy" />
+<script src="/assets/idioma.js"></script>
+<title>Privacy Policy — baterponto</title>
+<meta name="description" content="How baterponto collects, uses and protects employee data: sign-in details, location, selfie and liveness check, and time records." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="baterponto" />
+<meta property="og:title" content="Privacy Policy — baterponto" />
+<meta property="og:description" content="How baterponto collects, uses and protects employee data: sign-in details, location, selfie and liveness check, and time records." />
+<meta property="og:url" content="https://www.baterponto.app/en/privacy" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Privacy Policy — baterponto" />
+<meta name="twitter:description" content="How baterponto collects, uses and protects employee data: sign-in details, location, selfie and liveness check, and time records." />
+<meta name="twitter:image" content="https://www.baterponto.app/assets/og.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  /* mesmo sistema visual do index: superfícies apple, SF Pro/Inter, pill, 44px de nav */
+  :root{
+    --branco:#fff; --nevoa:#f5f5f7;
+    --tinta:#1d1d1f; --tinta-2:#6e6e73;
+    --roxo:#7C3AED; --roxo-esc:#6D28D9;
+    --linha:rgba(0,0,0,.12); --max:760px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--branco);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;
+    font-size:17px;line-height:1.4705882353;letter-spacing:-.022em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  a{color:var(--roxo-esc);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:2px}
+  :focus-visible{outline:3px solid var(--roxo);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  header.nav{
+    position:sticky;top:0;z-index:50;height:52px;
+    border-bottom:1px solid rgba(0,0,0,.08);
+    background:rgba(255,255,255,.72);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em;color:var(--tinta)}
+  .brand:hover{text-decoration:none}
+  .brand img{width:24px;height:24px;border-radius:6px;display:block}
+  .brand .tld{color:var(--roxo)}
+
+  main{padding:72px 0 96px}
+  /* eyebrow grande e semibold, como nas feature pages */
+  .eyebrow{display:block;font-size:21px;font-weight:600;letter-spacing:.011em;line-height:1.19;color:var(--roxo)}
+  h1{font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.005em;line-height:1.0714;margin-top:8px}
+  .atualizado{margin-top:16px;font-size:14px;color:var(--tinta-2);letter-spacing:-.016em}
+  .intro{margin-top:28px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--tinta-2)}
+  h2{font-size:28px;font-weight:600;letter-spacing:.007em;line-height:1.1428;
+     margin:52px 0 0;padding-top:32px;border-top:1px solid var(--linha)}
+  h3{font-size:19px;font-weight:600;letter-spacing:.012em;margin-top:26px}
+  p{margin-top:14px;color:var(--tinta)}
+  p.sub{color:var(--tinta-2);font-size:15px}
+  ul{margin:16px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+  li{padding-left:22px;position:relative;color:var(--tinta)}
+  li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--roxo)}
+  li b{font-weight:600}
+  /* card sem sombra: separa por contraste, como na apple */
+  .card{background:var(--nevoa);border-radius:18px;padding:26px 28px;margin-top:18px}
+  .mono{font-family:'Azeret Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+  /* Seletor PT · EN · ES — discreto, sem bandeira (bandeira é país, não idioma). */
+  .idiomas{display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:0;color:var(--tinta-2)}
+  .idiomas a{color:var(--tinta-2);padding:4px 1px}
+  .idiomas a:hover{color:var(--roxo);text-decoration:none}
+  .idiomas a[aria-current]{color:var(--tinta);font-weight:600}
+  .nav-in .idiomas{margin-left:auto}
+  footer{border-top:1px solid var(--linha);background:var(--nevoa);padding:40px 0;margin-top:80px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--tinta-2);font-size:13px}
+  @media(max-width:600px){ .wrap,.nav-in{padding:0 20px} main{padding:52px 0 72px} }
+  .btn-optout{font:inherit;font-size:15px;font-weight:600;color:var(--branco);background:var(--roxo-esc);
+    border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+  .btn-optout:hover{background:var(--roxo)}
+  .btn-optout[disabled]{background:var(--tinta-2);cursor:default}
+</style>
+
+<!-- Medição — mesma tag da home (o botão de opt-out desta página precisa dela). -->
+<script>
+  try { if (localStorage.getItem('sem-analytics') === '1') window['ga-disable-G-11WX5VGRP7'] = true; } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-11WX5VGRP7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-11WX5VGRP7', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  document.addEventListener('click', function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest) return;
+    var a = alvo.closest('a[href*="wa.me"]');
+    if (!a) return;
+    gtag('event', 'contato_whatsapp', { pagina: location.pathname, cta: a.className || 'sem-classe' });
+  });
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/assets/brand-mark.png" width="28" height="28" alt="" /><span>baterponto<span class="tld">.app</span></span></a>
+    <nav class="idiomas" aria-label="Language"><a href="/privacidade" data-idioma="pt" hreflang="pt-BR" lang="pt-BR">PT</a><span aria-hidden="true">·</span><a href="/en/privacy" data-idioma="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">·</span><a href="/es/privacidad" data-idioma="es" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">Legal</span>
+    <h1>Privacy Policy</h1>
+    <div class="atualizado">Effective since July 10, 2026</div>
+
+    <p class="intro">
+      This policy explains what data the <b>baterponto</b> app collects, why, how it is used and
+      protected, and what your rights are. It covers the employee app (Android and iOS) used to
+      clock in and out.
+    </p>
+
+    <h2>Who is responsible for your data</h2>
+    <p>
+      Companies use baterponto to record their employees' working time. In this arrangement, the
+      <b>company you work for is the controller</b> of the data (it decides why and how the data is
+      processed) and baterponto acts as a <b>processor</b>, handling the data on the company's behalf
+      so that time can be recorded. Questions about why your company processes this data should go
+      to its HR team or your manager.
+    </p>
+
+    <h2>Data we collect</h2>
+    <p class="sub">We collect only what's needed to record the punch and prove who punched, when and where:</p>
+    <ul>
+      <li><b>Sign-in data</b> — your work email and password, used only to authenticate you. The password is kept in the device's own secure storage (keychain), not on our servers.</li>
+      <li><b>Location (GPS)</b> — collected <b>only at the moment of a punch</b>, and only when the company requires location checks (geofence). There is no continuous or background tracking.</li>
+      <li><b>Selfie and liveness check</b> — a photo of your face at the moment of the punch, captured only when the company requires it, to confirm the identity of the person punching.</li>
+      <li><b>Time records</b> — date, time, punch type (clock-in, break, clock-out), sequential receipt number and, when applicable, the job or cost center it was assigned to.</li>
+      <li><b>Device data</b> — minimal technical information (model, operating system, app version) needed for operation, troubleshooting and security.</li>
+    </ul>
+    <div class="card">
+      <p style="margin-top:0"><b>What we DON'T do:</b> we don't show ads, we don't sell your data,
+      we don't use your information for advertising and we don't collect your location in the background.</p>
+    </div>
+
+    <h2>What we use it for</h2>
+    <ul>
+      <li>Recording each punch and issuing its numbered receipt in a <b>tamper-proof</b> way.</li>
+      <li>Confirming, when the company requires it, that it was you who punched (selfie/liveness check) and that you were on site (geofence).</li>
+      <li>Showing you your timesheet: hours worked, time bank, late arrivals and absences.</li>
+      <li>Keeping the system secure and preventing fraud.</li>
+    </ul>
+
+    <h2>Legal basis</h2>
+    <p>
+      Depending on the case, processing relies on <b>legal obligations</b> your employer has to record
+      working time, on the <b>performance of your employment contract</b> and on the <b>legitimate
+      interest</b> in recording time securely, as provided by the data protection law that applies to
+      your employer. Determining the applicable basis is up to the company, as controller.
+    </p>
+
+    <h2>Who we share it with</h2>
+    <p>
+      Time data is made available to the <b>company you work for</b> (HR/manager), which is the
+      controller. We may use infrastructure providers (for example, cloud storage for selfie images)
+      that process data only under our instructions and with appropriate security measures.
+      <b>We don't sell or hand over your data to third parties</b> for their own purposes.
+    </p>
+
+    <h2>Storage and security</h2>
+    <p>
+      Your password stays in the device's secure storage. Communication with the server uses an
+      encrypted connection (HTTPS). Time records are <b>tamper-proof</b> — neither the employee nor the
+      manager can delete a punch; corrections exist only as a recorded, approved request, and the
+      history is preserved.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <p>
+      Time records are kept for the period required by the law that applies to your employer and by
+      the company's own policy. Selfie images are kept for as long as needed to serve as proof,
+      according to the company's policy.
+    </p>
+
+    <h2>Your rights</h2>
+    <p class="sub">Depending on the law that applies to you, you can:</p>
+    <ul>
+      <li>Confirm that your data is being processed and <b>access</b> it.</li>
+      <li>Correct incomplete or outdated data — punches are corrected through a request to your manager.</li>
+      <li>Ask who your data is shared with.</li>
+      <li>Ask for deletion of data processed on the basis of consent, subject to any legal duty to keep working-time records.</li>
+    </ul>
+    <p>
+      Because the company you work for is the controller, requests about your data should go to it
+      first (HR/manager). We can help the company respond.
+    </p>
+
+    <h2>Device permissions</h2>
+    <ul>
+      <li><b>Camera</b> — used only for punches with a selfie/liveness check, when the company requires it.</li>
+      <li><b>Location</b> — read only at the moment of a punch, when there's a geofence. You can deny it; in that case, if the company requires location, punching from this device may not go through.</li>
+    </ul>
+
+    <h2>Visitors to this website</h2>
+    <p class="sub">
+      Everything above is about the <b>app</b> — the data of people who clock in. This section is about
+      something else: people who simply <b>browse baterponto.app</b>, with no account and no link to any
+      customer company.
+    </p>
+    <ul>
+      <li><b>We measure traffic</b> with Google Analytics: pages visited, where you came from (search, ad, link), device type and approximate city. We also record when someone clicks a WhatsApp button, to know which pages lead to a conversation.</li>
+      <li><b>We don't use it for advertising.</b> Google's ad signals are turned off on this site: we don't build remarketing audiences, personalize ads or link your browsing to your Google account.</li>
+      <li><b>We don't ask for, or keep, anything that identifies you</b> while you browse. Your name, email and phone number only exist if you choose to message us on WhatsApp — and you start that conversation.</li>
+      <li><b>Legal basis:</b> legitimate interest in understanding how people find and use the site, with the transparency of this section and the opt-out below.</li>
+    </ul>
+    <div class="card">
+      <p style="margin-top:0"><b>Rather not be measured?</b> The button below turns measurement off in
+      this browser, right now, and it keeps applying on future visits.</p>
+      <p style="margin-bottom:0">
+        <button type="button" id="btOptOut" class="btn-optout">Turn off measurement in this browser</button>
+        <span id="optOutStatus" class="mono" style="margin-left:10px"></span>
+      </p>
+    </div>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      We may update this policy to reflect changes in the app or in the law. The effective date at the
+      top shows the latest update.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy or how your data is handled in baterponto:
+      <a href="https://wa.me/556293043053?text=Hi%21%20I%20have%20a%20question%20about%20privacy%20at%20baterponto." target="_blank" rel="noopener">message us on WhatsApp</a>.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 baterponto · time clock app for businesses</span>
+    <nav class="idiomas" aria-label="Language"><a href="/privacidade" data-idioma="pt" hreflang="pt-BR" lang="pt-BR">PT</a><span aria-hidden="true">·</span><a href="/en/privacy" data-idioma="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">·</span><a href="/es/privacidad" data-idioma="es" hreflang="es" lang="es">ES</a></nav>
+    <a href="/en/">← Back to the site</a>
+  </div>
+</footer>
+
+<!-- Opt-out. `ga-disable-<ID>` é a chave que o gtag.js consulta; a mesma chave
+     `sem-analytics` da versão pt, então desligar aqui vale para o site todo. -->
+<script>
+(function () {
+  var bt = document.getElementById('btOptOut');
+  var status = document.getElementById('optOutStatus');
+  if (!bt) return;
+  function desligado() {
+    try { return localStorage.getItem('sem-analytics') === '1'; } catch (e) { return false; }
+  }
+  function pinta() {
+    if (!desligado()) return;
+    bt.disabled = true;
+    bt.textContent = 'Measurement turned off in this browser';
+    status.textContent = '✓';
+  }
+  bt.addEventListener('click', function () {
+    try { localStorage.setItem('sem-analytics', '1'); } catch (e) {}
+    window['ga-disable-G-11WX5VGRP7'] = true;
+    pinta();
+  });
+  pinta();
+})();
+</script>
+</body>
+</html>
