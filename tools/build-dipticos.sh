@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 # Monta os dípticos "quadro 1 = a pessoa tirando a selfie · quadro 2 = a tela reconhecendo".
 #
-#   bash tools/build-dipticos.sh
+#   bash tools/build-dipticos.sh          # pt  → assets/faixa.jpg, faixa-mob.jpg, bento-selfie.jpg (+ fotos)
+#   bash tools/build-dipticos.sh en       # en  → assets/faixa-en.jpg, faixa-mob-en.jpg, bento-selfie-en.jpg
+#   bash tools/build-dipticos.sh es       # es  → assets/*-es.jpg
+#   OUT=/tmp/x bash tools/build-dipticos.sh   # grava em outra pasta (conferir sem sobrescrever)
+#
+# Idioma: a FOTO é a mesma; só a tela do app (phone.html?lang=) muda de texto. en/es
+# geram só os 3 dípticos — as fotos simples não têm texto e são compartilhadas.
 #
 # Pipeline (doutrina do foundry: foto = IA, UI = código):
 #   1. faces.py acha o rosto na foto (haar cascade) — não se chuta coordenada
@@ -16,7 +22,9 @@ set -euo pipefail
 
 SRC="/home/rodrigo/workspace/foundry/projeto/output/baterponto/creative/selfie"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$REPO/assets"
+IDIOMA="${1:-pt}"
+case "$IDIOMA" in pt) SUF="" ;; en|es) SUF="-$IDIOMA" ;; *) echo "idioma: pt|en|es"; exit 1 ;; esac
+OUT="${OUT:-$REPO/assets}"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 PY=/tmp/cvenv/bin/python
 
@@ -68,16 +76,25 @@ tela() {                    # $1=slug $2=cor-topo $3=cor-base $4=WxH do painel (
     --default-background-color=00000000 \
     --force-device-scale-factor=2 --window-size=1000,1400 \
     --screenshot="$TMP/raw-$slug.png" \
-    "file://$REPO/tools/mockup/phone.html?face=file://$TMP/face-$slug.jpg&nome=$NOME" \
+    "file://$REPO/tools/mockup/phone.html?face=file://$TMP/face-$slug.jpg&nome=$NOME&lang=$IDIOMA" \
     >/dev/null 2>&1
   [ -s "$TMP/raw-$slug.png" ] || { echo "tela $slug falhou"; exit 1; }
 
   local W=${dim%x*} H=${dim#*x}
-  local alvo_h=$(( H * 88 / 100 ))          # o aparelho ocupa 88% da altura do painel
-  convert "$TMP/raw-$slug.png" -trim +repage -resize "x${alvo_h}" "$TMP/fone-$slug.png"
+  local alvo_h=$(( H * 88 / 100 ))          # o aparelho (+ sombra) ocupa 88% da altura do painel
+  # ESCALA FIXA, não `-trim`. O aparelho (560x1150 CSS = 1120x2300 no raw @2x) é centrado
+  # no body, e o -trim media a caixa pela SOMBRA — cuja cauda de alpha muda de uma versão
+  # do Chrome pra outra (Chrome 158 cortava 2638px de altura; o das peças de jul/2026,
+  # 2463). Com -trim a mesma página saía com o celular 7% menor. 2463 e o desvio de 5px
+  # foram medidos contra a faixa.jpg original (ajuste por erro quadrático), então a peça pt
+  # continua igual e en/es saem com o aparelho no mesmo tamanho e posição.
+  local esc dy
+  esc=$(awk -v a="$alvo_h" 'BEGIN{printf "%.6f", a/2463}')
+  dy=$(awk -v e="$esc" 'BEGIN{printf "%d", 5.25*e+0.5}')
+  convert "$TMP/raw-$slug.png" -resize "$(awk -v e="$esc" 'BEGIN{printf "%.4f", e*100}')%" "$TMP/fone-$slug.png"
   convert -size "$dim" \
       "gradient:#${c1}-#${c2}" -rotate 0 \
-      "$TMP/fone-$slug.png" -gravity center -composite \
+      "$TMP/fone-$slug.png" -gravity center -geometry "+0+$dy" -composite \
       "$TMP/tela-$slug.png"
 }
 
@@ -87,8 +104,8 @@ J="-strip -interlace Plane -sampling-factor 4:2:0 -quality 86"
 recorta_rosto sf-faixa
 NOME=Marina; tela sf-faixa 2b0d63 12042e 800x1067
 convert "$SRC/sf-faixa.png" -resize 800x1067^ -gravity center -extent 800x1067 "$TMP/l.png"
-convert "$TMP/l.png" "$TMP/tela-sf-faixa.png" +append $J "$OUT/faixa.jpg"
-echo "[dip] faixa.jpg"
+convert "$TMP/l.png" "$TMP/tela-sf-faixa.png" +append $J "$OUT/faixa$SUF.jpg"
+echo "[dip] faixa$SUF.jpg"
 
 # ---------- o mesmo díptico EMPILHADO, pro celular ----------
 # Lado a lado num viewport de 412px, cada quadro fica com ~200px e a tela do app
@@ -96,15 +113,19 @@ echo "[dip] faixa.jpg"
 # aparelho ocupa a largura inteira e volta a ser legível. Servido via <picture>.
 NOME=Marina; tela sf-faixa 2b0d63 12042e 900x1000
 convert "$SRC/sf-faixa.png" -resize 900x620^ -gravity north -extent 900x620 "$TMP/t.png"
-convert "$TMP/t.png" "$TMP/tela-sf-faixa.png" -append $J "$OUT/faixa-mob.jpg"
-echo "[dip] faixa-mob.jpg (empilhado)"
+convert "$TMP/t.png" "$TMP/tela-sf-faixa.png" -append $J "$OUT/faixa-mob$SUF.jpg"
+echo "[dip] faixa-mob$SUF.jpg (empilhado)"
 
 # ---------- díptico 2: o TILE da prova de vida (900x900) ----------
 recorta_rosto sf-tile
 NOME=Diego;  tela sf-tile 3b1180 160a33 450x900
 convert "$SRC/sf-tile.png" -resize 450x900^ -gravity center -extent 450x900 "$TMP/l.png"
-convert "$TMP/l.png" "$TMP/tela-sf-tile.png" +append $J "$OUT/bento-selfie.jpg"
-echo "[dip] bento-selfie.jpg"
+convert "$TMP/l.png" "$TMP/tela-sf-tile.png" +append $J "$OUT/bento-selfie$SUF.jpg"
+echo "[dip] bento-selfie$SUF.jpg"
+
+if [ "$IDIOMA" != pt ]; then
+  echo; ls -la "$OUT"/*"$SUF".jpg | awk '{printf "%-28s %s KB\n", $9, int($5/1024)}'; exit 0
+fi
 
 # ---------- fotos simples (pose corrigida: selfie, não "digitando") ----------
 convert "$SRC/sf-hero.png" -resize 1600x $J "$OUT/hero.jpg";                echo "[foto] hero.jpg"

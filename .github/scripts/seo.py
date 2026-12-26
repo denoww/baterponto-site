@@ -24,6 +24,14 @@ O `<loc>` de cada página é o **próprio canonical dela**, lido do HTML. Não e
 redireciona) deixa de ser possível por construção — não por checagem.
 
 Página com `noindex` fica fora do sitemap. É o mesmo sinal, num lugar só.
+
+## Idiomas (hreflang)
+
+Mesma doutrina para as versões em outros idiomas (pt na raiz, `/en/`, `/es/`): o
+`<xhtml:link hreflang>` de cada `<url>` é o PRÓPRIO `<link rel="alternate" hreflang>`
+lido do HTML. O script reprova o que o Google ignora em silêncio: grupo sem
+reciprocidade (A aponta B, B não aponta A), sem autorreferência, sem `x-default`, ou
+apontando para URL que não é canonical de página nenhuma.
 """
 from __future__ import annotations
 
@@ -33,6 +41,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -125,8 +134,10 @@ def excluidas_do_jekyll() -> list[str]:
 
 
 def paginas() -> list[Path]:
-    saida = subprocess.run(['git', 'ls-files', '*.html'], cwd=RAIZ,
-                           capture_output=True, text=True, check=True).stdout
+    # `--others --exclude-standard`: inclui página NOVA ainda não commitada, para quem
+    # regenera o sitemap na mão antes do commit. No CI (checkout limpo) não muda nada.
+    saida = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '*.html'],
+                           cwd=RAIZ, capture_output=True, text=True, check=True).stdout
     fora = excluidas_do_jekyll()
     return [RAIZ / p for p in saida.split()
             if p and not any(p == x or p.startswith(x + '/') for x in fora)]
@@ -144,9 +155,45 @@ def lastmod(caminho: Path) -> str:
     `git log`, não mtime: mtime é a data do CHECKOUT no runner (hoje, sempre), o
     que faria todo lastmod mentir "atualizado agora" a cada push.
     """
-    r = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', str(caminho.relative_to(RAIZ))],
+    rel = str(caminho.relative_to(RAIZ))
+    r = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', rel],
                        cwd=RAIZ, capture_output=True, text=True)
-    return r.stdout.strip() or '1970-01-01'
+    if r.stdout.strip():
+        return r.stdout.strip()
+    # Sem commit: página nova regenerada na mão antes do commit → hoje. Rastreada e sem
+    # log é o CI sem histórico (`fetch-depth`) → 1970, de propósito visível.
+    rastreada = subprocess.run(['git', 'ls-files', '--error-unmatch', rel], cwd=RAIZ,
+                               capture_output=True, text=True).returncode == 0
+    return '1970-01-01' if rastreada else date.today().isoformat()
+
+
+def alternates(bruto: str) -> dict[str, str]:
+    """`{hreflang: href}` dos `<link rel="alternate" hreflang>` da página (ordem de atributo livre)."""
+    saida: dict[str, str] = {}
+    for tag in re.findall(r'<link\b[^>]*>', bruto):
+        if not re.search(r'rel="alternate"', tag):
+            continue
+        hl = re.search(r'hreflang="([^"]+)"', tag)
+        hr = re.search(r'href="([^"]+)"', tag)
+        if hl and hr:
+            saida[hl.group(1)] = hr.group(1)
+    return saida
+
+
+def confere_hreflang(grupos: dict[str, dict[str, str]]) -> None:
+    """Grupo de idiomas coerente — senão o Google descarta as anotações sem avisar."""
+    for canon, alt in grupos.items():
+        if not alt:
+            continue
+        if canon not in alt.values():
+            falha(f'hreflang de {canon} não inclui a própria página (autorreferência)')
+        if 'x-default' not in alt:
+            falha(f'hreflang de {canon} sem x-default')
+        for hl, url in alt.items():
+            if url not in grupos:
+                falha(f'hreflang "{hl}" de {canon} aponta para {url}, que não é canonical de página nenhuma')
+            elif grupos[url] != alt:
+                falha(f'hreflang sem reciprocidade: {canon} e {url} não declaram o mesmo grupo')
 
 
 def confere_faq(arq: Path, bruto: str, visivel: str) -> None:
@@ -156,7 +203,7 @@ def confere_faq(arq: Path, bruto: str, visivel: str) -> None:
     try:
         grafo = json.loads(m.group(1))
     except json.JSONDecodeError as e:
-        falha(f'{arq.name}: JSON-LD inválido ({e})')
+        falha(f'{rotulo(arq)}: JSON-LD inválido ({e})')
         return
 
     nos = grafo.get('@graph', [grafo])
@@ -165,16 +212,16 @@ def confere_faq(arq: Path, bruto: str, visivel: str) -> None:
     # proibição contém a própria palavra e daria falso positivo eterno.
     for proibido in ('aggregateRating', '"review"', 'interactionStatistic'):
         if proibido in bruto_json:
-            falha(f'{arq.name}: {proibido} em dado estruturado — prova social fabricada')
+            falha(f'{rotulo(arq)}: {proibido} em dado estruturado — prova social fabricada')
 
     for no in nos:
         if no.get('@type') != 'FAQPage':
             continue
         for q in no.get('mainEntity', []):
-            for rotulo, txt in (('pergunta', q.get('name', '')),
-                                ('resposta', q.get('acceptedAnswer', {}).get('text', ''))):
+            for parte, txt in (('pergunta', q.get('name', '')),
+                               ('resposta', q.get('acceptedAnswer', {}).get('text', ''))):
                 if re.sub(r'\s+', ' ', txt).strip() not in visivel:
-                    falha(f'{arq.name}: {rotulo} do FAQPage não existe no texto visível: '
+                    falha(f'{rotulo(arq)}: {parte} do FAQPage não existe no texto visível: '
                           f'"{txt[:60]}…"')
 
 
@@ -203,7 +250,7 @@ def confere_assets(arq: Path, bruto: str) -> None:
 
     for ref in sorted(vistos):
         if not (RAIZ / ref.lstrip('/')).is_file():
-            falha(f'{arq.name}: referencia {ref}, que NÃO existe em disco')
+            falha(f'{rotulo(arq)}: referencia {ref}, que NÃO existe em disco')
 
 
 def confere_copy(arq: Path, visivel: str) -> None:
@@ -213,7 +260,7 @@ def confere_copy(arq: Path, visivel: str) -> None:
             if NEGADORES.search(antes):
                 continue  # a frase está NEGANDO a promessa — é a copy certa
             trecho = visivel[max(0, m.start() - 50):m.end() + 50].strip()
-            falha(f'{arq.name}: copy proibida ({nome}): "…{trecho}…"')
+            falha(f'{rotulo(arq)}: copy proibida ({nome}): "…{trecho}…"')
             break
 
 
@@ -389,6 +436,7 @@ def main() -> int:
     so_confere = '--check' in sys.argv
     urls: list[tuple[str, str]] = []
     titulos: dict[str, str] = {}
+    grupos: dict[str, dict[str, str]] = {}
 
     confere_arquivos_de_raiz()
     confere_preco_coerente()
@@ -405,25 +453,27 @@ def main() -> int:
             continue  # 404, /entrar e afins ficam fora do sitemap, por decisão da própria página
 
         if not re.search(r'name="description"', bruto):
-            falha(f'{arq.name}: página indexável sem meta description')
+            falha(f'{rotulo(arq)}: página indexável sem meta description')
         n_h1 = len(re.findall(r'<h1[\s>]', bruto))
         if n_h1 != 1:
-            falha(f'{arq.name}: {n_h1} <h1> (tem que ser exatamente 1)')
+            falha(f'{rotulo(arq)}: {n_h1} <h1> (tem que ser exatamente 1)')
 
         mc = re.search(r'rel="canonical"\s+href="([^"]+)"', bruto)
         if not mc:
-            falha(f'{arq.name}: página indexável sem canonical — não entra no sitemap')
+            falha(f'{rotulo(arq)}: página indexável sem canonical — não entra no sitemap')
             continue
         confere_titulo(arq, bruto, titulos)
         confere_descricao(arq, bruto)
         confere_no_de_produto(arq, bruto, mc.group(1))
         urls.append((mc.group(1), lastmod(arq)))
+        grupos[mc.group(1)] = alternates(bruto)
 
     if len(urls) != len({u for u, _ in urls}):
         falha('duas páginas declaram o MESMO canonical')
+    confere_hreflang(grupos)
 
     if not so_confere and not erros:
-        gravar(urls)
+        gravar(urls, grupos)
 
     if '--http' in sys.argv and not erros:
         confere_http([u for u, _ in urls])
@@ -432,11 +482,15 @@ def main() -> int:
     return 1 if erros else 0
 
 
-def gravar(urls: list[tuple[str, str]]) -> None:
+def gravar(urls: list[tuple[str, str]], grupos: dict[str, dict[str, str]]) -> None:
     linhas = ['<?xml version="1.0" encoding="UTF-8"?>',
-              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+              ' xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for loc, mod in sorted(urls):
-        linhas += ['  <url>', f'    <loc>{loc}</loc>', f'    <lastmod>{mod}</lastmod>', '  </url>']
+        linhas += ['  <url>', f'    <loc>{loc}</loc>', f'    <lastmod>{mod}</lastmod>']
+        for hl, href in grupos.get(loc, {}).items():
+            linhas.append(f'    <xhtml:link rel="alternate" hreflang="{hl}" href="{href}"/>')
+        linhas.append('  </url>')
     linhas.append('</urlset>')
     (RAIZ / 'sitemap.xml').write_text('\n'.join(linhas) + '\n', encoding='utf-8')
 

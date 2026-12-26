@@ -47,16 +47,55 @@
 </head>
 <body>
   <main>
-    <p class="eyebrow">Erro 404</p>
-    <h1>Essa página não existe.</h1>
-    <p class="sub">O endereço pode ter um erro de digitação, ou a página saiu do ar. Os caminhos abaixo funcionam.</p>
+    <p class="eyebrow" id="e404">Erro 404</p>
+    <h1 id="t404">Essa página não existe.</h1>
+    <p class="sub" id="s404">O endereço pode ter um erro de digitação, ou a página saiu do ar. Os caminhos abaixo funcionam.</p>
     <nav>
-      <a class="btn cheio" href="/">Ir para a home</a>
-      <a class="btn linha" href="/entrar">Entrar</a>
-      <a class="btn linha" href="/livreto/">Ver o livreto</a>
-      <a class="btn linha" href="/privacidade">Privacidade</a>
+      <a class="btn cheio" id="home404" href="/">Ir para a home</a>
+      <a class="btn linha" id="entrar404" href="/entrar">Entrar</a>
+      <a class="btn linha" id="livreto404" href="/livreto/">Ver o livreto</a>
+      <a class="btn linha" id="priv404" href="/privacidade">Privacidade</a>
     </nav>
-    <small>baterponto<a href="/" style="text-decoration:none">.app</a></small>
+    <small>baterponto<a id="tld404" href="/" style="text-decoration:none">.app</a></small>
   </main>
+<!-- A 404 é uma só para os três idiomas (o GitHub Pages serve /404.html para qualquer
+     caminho). Aqui ela NÃO redireciona — só troca o texto e os links de volta, com a
+     mesma regra do /assets/idioma.js: escolha gravada > idioma do aparelho > en.
+     Sem escolha gravada, caminho começando por /en/ ou /es/ vem antes do aparelho
+     (quem estava no site em inglês digitou errado lá dentro). O livreto é só em português: some em en/es. -->
+<script>
+(function () {
+  try {
+    var S = ['pt', 'en', 'es'], l = '';
+    function b(x) { x = String(x || '').slice(0, 2).toLowerCase(); return S.indexOf(x) > -1 ? x : ''; }
+    try { l = b(localStorage.getItem('bp_idioma')); } catch (e) {}
+    var m = !l && /^\/(en|es)\//.exec(location.pathname);
+    if (m) l = m[1];
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < ls.length && !l; i++) l = b(ls[i]);
+    l = l || 'en';
+    if (l === 'pt') return;
+    var T = {
+      en: ['Error 404', 'This page doesn\u2019t exist.', 'The address may have a typo, or the page was taken down. The links below work.',
+           'Go to the home page', 'Sign in', 'Privacy', '/en/', '/en/privacy', 'Page not found \u2014 baterponto'],
+      es: ['Error 404', 'Esta página no existe.', 'La dirección puede tener un error de escritura, o la página ya no está disponible. Los enlaces de abajo funcionan.',
+           'Ir al inicio', 'Entrar', 'Privacidad', '/es/', '/es/privacidad', 'Página no encontrada \u2014 baterponto']
+    }[l];
+    var $ = function (id) { return document.getElementById(id); };
+    document.documentElement.lang = l;
+    document.title = T[8];
+    $('e404').textContent = T[0];
+    $('t404').textContent = T[1];
+    $('s404').textContent = T[2];
+    $('home404').textContent = T[3];
+    $('home404').href = T[6];
+    $('entrar404').textContent = T[4];
+    $('priv404').textContent = T[5];
+    $('priv404').href = T[7];
+    $('tld404').href = T[6];
+    $('livreto404').remove();
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

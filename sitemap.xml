@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.baterponto.app/</loc>
     <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/"/>
   </url>
   <url>
     <loc>https://www.baterponto.app/app-de-ponto-gratis</loc>
@@ -25,6 +29,54 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://www.baterponto.app/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/"/>
+  </url>
+  <url>
+    <loc>https://www.baterponto.app/en/about</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/sobre"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/about"/>
+  </url>
+  <url>
+    <loc>https://www.baterponto.app/en/privacy</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/privacidade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.baterponto.app/es/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/"/>
+  </url>
+  <url>
+    <loc>https://www.baterponto.app/es/privacidad</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/privacidade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.baterponto.app/es/sobre</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/sobre"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/about"/>
+  </url>
+  <url>
     <loc>https://www.baterponto.app/livreto/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -39,6 +91,10 @@
   <url>
     <loc>https://www.baterponto.app/privacidade</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/privacidade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/privacy"/>
   </url>
   <url>
     <loc>https://www.baterponto.app/registro-de-ponto-por-excecao</loc>
@@ -47,5 +103,9 @@
   <url>
     <loc>https://www.baterponto.app/sobre</loc>
     <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/sobre"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/about"/>
   </url>
 </urlset>

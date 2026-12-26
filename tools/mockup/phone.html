@@ -164,7 +164,7 @@
 
       <div class="ilha"></div>
       <div class="status">
-        <span>09:24</span>
+        <span id="relogio">09:24</span>
         <span class="icons">
           <svg viewBox="0 0 24 24"><path d="M2 20h3v-6H2v6Zm5 0h3V9H7v11Zm5 0h3V4h-3v16Zm5 0h3v-9h-3v9Z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 20a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2ZM4.6 11.4a10.5 10.5 0 0 1 14.8 0l-1.7 1.8a8 8 0 0 0-11.4 0l-1.7-1.8Zm3.4 3.5a5.6 5.6 0 0 1 8 0l-1.8 1.8a3.1 3.1 0 0 0-4.4 0l-1.8-1.8Z"/></svg>
@@ -175,14 +175,14 @@
       <div class="topo">
         <!-- o nome vem por parâmetro: uma tela que diz "Diego" sobre o rosto de uma
              mulher é o tipo de detalhe que o cliente vê na hora -->
-        <div class="quem" id="nome">Bom dia, Diego<span>Unidade Centro · Turno manhã</span></div>
+        <div class="quem" id="nome">Bom dia, Diego<span id="unidade">Unidade Centro · Turno manhã</span></div>
         <span class="passo">
           <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Prova de vida · passo 2 de 2
+          <span id="passo">Prova de vida · passo 2 de 2</span>
         </span>
       </div>
 
-      <div class="inst">Rosto reconhecido<small>Não precisa fazer mais nada.</small></div>
+      <div class="inst" id="inst">Rosto reconhecido<small id="inst2">Não precisa fazer mais nada.</small></div>
 
       <div class="folha">
         <div class="puxador"></div>
@@ -191,26 +191,26 @@
             <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
           </span>
           <span>
-            <b>Entrada registrada</b>
-            <span>hoje às 09:24</span>
+            <b id="ok">Entrada registrada</b>
+            <span id="quando">hoje às 09:24</span>
           </span>
         </div>
 
         <div class="nsr">
-          <span class="k">NSR</span>
+          <span class="k" id="nsr">NSR</span>
           <span class="v">000418</span>
         </div>
 
         <div class="linhas">
-          <div class="lin"><span class="k">Prova de vida</span>
-            <span class="v"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmada</span></div>
-          <div class="lin"><span class="k">Local</span>
-            <span class="v"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Dentro da área</span></div>
+          <div class="lin"><span class="k" id="l1k">Prova de vida</span>
+            <span class="v"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="l1v">Confirmada</span></span></div>
+          <div class="lin"><span class="k" id="l2k">Local</span>
+            <span class="v"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="l2v">Dentro da área</span></span></div>
         </div>
 
         <div class="selo">
           <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          Registro imutável · REP-P
+          <span id="selo">Registro imutável · REP-P</span>
         </div>
         <div class="barra"></div>
       </div>
@@ -218,12 +218,52 @@
   </div>
 
 <script>
-  // o build passa ?face=<arquivo>&pos=<object-position>&bg1=&bg2=
+  // o build passa ?face=<arquivo>&nome=<primeiro nome>&lang=pt|en|es
+  //
+  // IDIOMA: o markup acima É o pt (a peça original) e não muda — en/es só trocam o
+  // texto dos nós marcados com id. Termos do app (lib/l10n/app_en.arb / app_es.arb).
+  // ⛔ Fora do Brasil não existe REP-P nem NSR "legal": o selo vira registro
+  // inalterável e o NSR vira número de comprovante (sem prometer validade legal).
+  const TXT = {
+    en: {
+      lang: 'en', saudacao: 'Good morning, ', relogio: '9:24',
+      unidade: 'Downtown branch · Morning shift',
+      passo: 'Liveness check · step 2 of 2',
+      inst: 'Face recognized', inst2: 'Nothing else to do.',
+      ok: 'Clock-in recorded', quando: 'today at 9:24 AM',
+      nsr: 'Receipt no.',
+      l1k: 'Liveness check', l1v: 'Confirmed',
+      l2k: 'Location', l2v: 'Inside the area',
+      selo: 'Tamper-proof record',
+    },
+    es: {
+      lang: 'es', saudacao: 'Buenos días, ', relogio: '09:24',
+      unidade: 'Sucursal Centro · Turno mañana',
+      passo: 'Prueba de vida · paso 2 de 2',
+      inst: 'Rostro reconocido', inst2: 'No tienes que hacer nada más.',
+      ok: 'Entrada registrada', quando: 'hoy a las 09:24',
+      nsr: 'N.º de registro',
+      l1k: 'Prueba de vida', l1v: 'Confirmada',
+      l2k: 'Ubicación', l2v: 'Dentro del área',
+      selo: 'Registro inalterable',
+    },
+  };
   const q = new URLSearchParams(location.search);
+  const t = TXT[q.get('lang')];
   if (q.get('face')) document.getElementById('face').src = q.get('face');
+  if (t) {
+    document.documentElement.lang = t.lang;
+    for (const [id, v] of Object.entries(t)) {
+      if (id === 'inst' || id === 'lang' || id === 'saudacao') continue;
+      const el = document.getElementById(id);
+      if (el) el.textContent = v;
+    }
+    // o .inst tem o <small> dentro: troca só o nó de texto
+    document.getElementById('inst').childNodes[0].nodeValue = t.inst;
+  }
   if (q.get('nome')) {
     const el = document.getElementById('nome');
-    el.childNodes[0].nodeValue = 'Bom dia, ' + q.get('nome');
+    el.childNodes[0].nodeValue = (t ? t.saudacao : 'Bom dia, ') + q.get('nome');
   }
 </script>
 </body>

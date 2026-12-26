@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Versões em outros idiomas. Os <link hreflang> vêm ANTES do idioma.js: ele os lê
+     para saber para onde mandar quem tem o aparelho em inglês/espanhol, e precisa
+     redirecionar antes de pintar (por isso síncrono e antes de qualquer CSS). -->
+<link rel="alternate" hreflang="pt-BR" href="https://www.baterponto.app/" />
+<link rel="alternate" hreflang="en" href="https://www.baterponto.app/en/" />
+<link rel="alternate" hreflang="es" href="https://www.baterponto.app/es/" />
+<link rel="alternate" hreflang="x-default" href="https://www.baterponto.app/en/" />
+<script src="/assets/idioma.js"></script>
 <title>Bater ponto pelo celular: ponto eletrônico | baterponto</title>
 <meta name="description" content="Bater ponto pelo celular com NSR na hora, selfie com prova de vida, geofence e fila offline. R$ 12,90 por pessoa/mês, grátis até 2. Sem fidelidade." />
 
@@ -21,6 +29,8 @@
 <meta property="og:description" content="Ponto eletrônico para qualquer empresa. NSR na hora, registro imutável, funciona sem internet." />
 <meta property="og:url" content="https://www.baterponto.app/" />
 <meta property="og:locale" content="pt_BR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
 <meta property="og:image" content="https://www.baterponto.app/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -161,6 +171,18 @@ img{display:block;max-width:100%}
   transition:background .25s var(--ease)
 }
 .nav-cta:hover{background:var(--roxo-esc)}
+/* Seletor PT · EN · ES — discreto, sem bandeira (bandeira é país, não idioma). Fica em
+   .nav-acoes, não em .nav-links, porque .nav-links some abaixo de 860px. */
+.idiomas{display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:0;color:var(--tinta-2)}
+.idiomas a{color:var(--tinta-2);padding:4px 1px;transition:color .2s}
+.idiomas a:hover{color:var(--roxo)}
+.idiomas a[aria-current]{color:var(--tinta);font-weight:600}
+.nav-acoes .idiomas{margin-right:4px}
+/* No celular não cabe ao lado de Entrar + WhatsApp (estourava 412px na horizontal).
+   Ali o seletor fica só no rodapé — e quem chega já cai no idioma do aparelho. */
+@media(max-width:560px){ .nav-acoes .idiomas{display:none} }
+/* Entre 861 e 960px os links do menu voltam e, com o seletor, passavam 54px da largura. */
+@media(min-width:861px) and (max-width:960px){ .nav-links{gap:20px} }
 .nav-cta svg{width:14px;height:14px;fill:currentColor}
 /* Agrupa as duas ações num filho só. O .nav-in é space-between com 3 filhos
    (brand / nav-links / ações); pendurar o "Entrar" como 4º filho redistribuiria
@@ -442,7 +464,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 @media(max-width:640px){
   /* no celular o díptico fica pequeno demais pra ler a tela: mostra só a foto,
      e o quadro 2 continua na seção "Prova de vida" em tamanho cheio */
-  .tile-dip img{object-position:left center;width:200%}
+  .tile-dip img{object-position:left center;width:200%;max-width:none}
   .tile-dip::after{background:linear-gradient(transparent 38%, rgba(0,0,0,.72))}
   .tile-dip .tile-txt{max-width:100%}
 }
@@ -890,6 +912,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
            /entrar (entrar.html), não a URL do ERP direto — assim o host da marca é o
            primeiro que o cliente vê, e trocar o destino depois é uma linha só, num
            arquivo só, protegida pelo `guarda.yml` contra divergência. -->
+      <nav class="idiomas" aria-label="Idioma"><a href="/" data-idioma="pt" hreflang="pt-BR" aria-current="true">PT</a><span aria-hidden="true">·</span><a href="/en/" data-idioma="en" hreflang="en" lang="en">EN</a><span aria-hidden="true">·</span><a href="/es/" data-idioma="es" hreflang="es" lang="es">ES</a></nav>
       <a class="nav-entrar" href="/entrar">Entrar</a>
       <!-- CTA WhatsApp — número em 4 lugares: nav, hero, preço e CTA final. Buscar por "wa.me".
 
@@ -1481,6 +1504,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <span>baterponto<span class="tld">.app</span></span>
     </a>
     <small>© 2026 baterponto · ponto eletrônico para empresas · <a href="/entrar">Entrar</a> · <a href="https://play.google.com/store/apps/details?id=br.com.corpflix.ponto">Google Play</a> · <a href="https://apps.apple.com/br/app/baterponto/id6795568588">App Store</a> · <a href="https://blog.baterponto.app/">Blog</a> · <a href="/livreto/">Livreto</a> · <a href="/perguntas-antes-de-escolher">Perguntas antes de escolher</a> · <a href="/bater-ponto-pelo-celular">Bater ponto pelo celular</a> · <a href="/bater-ponto-online">Bater ponto online</a> · <a href="/controle-de-ponto-online">Controle de ponto online</a> · <a href="/ponto-manual-ou-digital">Ponto manual ou digital</a> · <a href="/app-de-ponto-gratis">App de ponto grátis</a> · <a href="/calculadora-hora-extra">Calculadora de hora extra</a> · <a href="/registro-de-ponto-por-excecao">Registro de ponto por exceção</a> · <a href="/sobre">Sobre</a> · <a href="/privacidade">Privacidade</a></small>
+    <nav class="idiomas" aria-label="Idioma"><a href="/" data-idioma="pt" hreflang="pt-BR" aria-current="true">PT</a><span aria-hidden="true">·</span><a href="/en/" data-idioma="en" hreflang="en" lang="en">EN</a><span aria-hidden="true">·</span><a href="/es/" data-idioma="es" hreflang="es" lang="es">ES</a></nav>
   </div>
 </footer>
 
