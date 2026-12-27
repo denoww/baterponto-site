@@ -60,6 +60,15 @@ antes de investigar qualquer outra coisa).
 | Imagens finais (JPEG otimizado) | `assets/` |
 | Mockup da tela do app + pipeline de díptico | `tools/` |
 
+## Link de vídeo (Instagram/TikTok): `?v=<id>`
+
+Vídeo novo **não ganha página nem commit**: use `baterponto.app/?v=<id>` (ex.: `?v=borracha`)
+com um id inédito — letras, números, `_` e `-`, até 40 caracteres. O topo do `assets/idioma.js`
+troca o `v` por `utm_source=video&utm_medium=social&utm_campaign=<id>` antes da 1ª medição do
+GA4. Vale nas páginas que carregam esse script (as homes pt/en/es, sobre e privacidade).
+
+⛔ `tampa.html` e `cafe.html` ficam: os endereços `/tampa` e `/cafe` já estão em vídeos no ar.
+
 ## A demo interativa da landing (não quebre)
 
 A seção "O app" **não é um vídeo** — é o app rodando: relógio ao vivo, câmera real

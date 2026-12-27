@@ -1,3 +1,17 @@
+/* Vídeo do Instagram/TikTok: baterponto.app/?v=<id> vira utm_source=video,
+   utm_medium=social, utm_campaign=<id>. Fica AQUI, antes do idioma, porque este é o
+   script comum às homes pt/en/es que roda antes do gtag: a 1ª medição já sai com a
+   campanha, e o redirecionamento de idioma abaixo leva a URL convertida.
+   utm_campaign que já veio na URL vence; id fora do padrão é ignorado. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), v = (q.get('v') || q.get('V') || '').toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(v) || q.get('utm_campaign')) return;
+    q.delete('v'); q.delete('V');
+    q.set('utm_source', 'video'); q.set('utm_medium', 'social'); q.set('utm_campaign', v);
+    history.replaceState(history.state, '', location.pathname + '?' + q + location.hash);
+  } catch (e) {}
+})();
 /* Abre o site no idioma do aparelho (pt na raiz, /en/, /es/). Síncrono no head,
    ANTES do CSS e DEPOIS dos <link hreflang>: redireciona antes de pintar.
    Ordem: ?lang=xx (grava e vai pra xx) > escolha gravada (não redireciona) >
