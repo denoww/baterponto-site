@@ -68,11 +68,13 @@
   try {
     var S = ['pt', 'en', 'es'], l = '';
     function b(x) { x = String(x || '').slice(0, 2).toLowerCase(); return S.indexOf(x) > -1 ? x : ''; }
-    try { l = b(localStorage.getItem('bp_idioma')); } catch (e) {}
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language], dev = '', i;
+    for (i = 0; i < ls.length && !dev; i++) dev = b(ls[i]);
+    // Escolha gravada = "<escolha>|<idioma do aparelho na hora>"; só vale com o aparelho no mesmo idioma.
+    try { var g = String(localStorage.getItem('bp_idioma') || '').split('|'); if (g.length === 2 && g[1] === dev) l = b(g[0]); } catch (e) {}
     var m = !l && /^\/(en|es)\//.exec(location.pathname);
     if (m) l = m[1];
-    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-    for (var i = 0; i < ls.length && !l; i++) l = b(ls[i]);
+    l = l || dev;
     l = l || 'en';
     if (l === 'pt') return;
     var T = {
